@@ -1,0 +1,157 @@
+(function () {
+  "use strict";
+
+  var events = window.EVENTS_DATA || [];
+  var clubs = window.CLUBS_DATA || [];
+
+  var tabs = document.querySelectorAll(".tabs button");
+  var panels = document.querySelectorAll(".panel");
+  tabs.forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      tabs.forEach(function (b) { b.classList.remove("active"); });
+      panels.forEach(function (p) { p.classList.remove("active"); });
+      btn.classList.add("active");
+      document.getElementById(btn.dataset.target).classList.add("active");
+    });
+  });
+
+  function el(tag, cls, text) {
+    var e = document.createElement(tag);
+    if (cls) e.className = cls;
+    if (text !== undefined) e.textContent = text;
+    return e;
+  }
+
+  function field(label, value) {
+    var d = el("div", "field");
+    var s = el("strong", null, label + " : ");
+    d.appendChild(s);
+    d.appendChild(document.createTextNode(value));
+    return d;
+  }
+
+  function badge(text, cls) {
+    return el("span", "badge " + (cls || ""), text);
+  }
+
+  // ---------- Module 1 : événements ----------
+  var evSearch = document.getElementById("ev-search");
+  var evList = document.getElementById("ev-list");
+  var evCount = document.getElementById("ev-count");
+
+  function renderEvents() {
+    var q = (evSearch.value || "").toLowerCase();
+    evList.innerHTML = "";
+    var shown = 0;
+    events.forEach(function (ev) {
+      var hay = (ev.nom + " " + ev.sport + " " + ev.lieu + " " + ev.type).toLowerCase();
+      if (q && hay.indexOf(q) === -1) return;
+      shown++;
+      var c = el("div", "card");
+      c.appendChild(el("h3", null, ev.nom));
+      c.appendChild(badge(ev.type, ev.type.indexOf("International") === 0 ? "hot" : "ok"));
+      c.appendChild(field("Sport", ev.sport));
+      c.appendChild(field("Date", ev.date));
+      c.appendChild(field("Lieu", ev.lieu));
+      c.appendChild(field("Qui recrute en amont", ev.employeursAmont.join(", ")));
+      c.appendChild(field("Fenêtre de recrutement", ev.fenetreRecrutement));
+      var link = el("a", null, "Site officiel →");
+      link.href = ev.site;
+      link.target = "_blank";
+      link.rel = "noopener";
+      c.appendChild(link);
+      evList.appendChild(c);
+    });
+    evCount.textContent = shown + " événement(s) affiché(s)";
+  }
+  evSearch.addEventListener("input", renderEvents);
+  renderEvents();
+
+  // ---------- Module 2 : clubs ----------
+  var clSport = document.getElementById("cl-sport");
+  var clList = document.getElementById("cl-list");
+  var clCount = document.getElementById("cl-count");
+
+  var sports = Array.from(new Set(clubs.map(function (c) { return c.sport; })));
+  var opt = el("option", null, "Tous les sports");
+  opt.value = "";
+  clSport.appendChild(opt);
+  sports.forEach(function (s) {
+    var o = el("option", null, s);
+    o.value = s;
+    clSport.appendChild(o);
+  });
+
+  function renderClubs() {
+    var f = clSport.value;
+    clList.innerHTML = "";
+    var shown = 0;
+    clubs.forEach(function (cl) {
+      if (f && cl.sport !== f) return;
+      shown++;
+      var c = el("div", "card");
+      c.appendChild(el("h3", null, cl.club));
+      c.appendChild(badge(cl.statut, cl.statut === "En course" ? "hot" : "ok"));
+      c.appendChild(field("Sport", cl.sport));
+      c.appendChild(field("Ligue actuelle", cl.ligueActuelle));
+      c.appendChild(field("Cible", cl.cible));
+      c.appendChild(field("Contexte", cl.contexte));
+      c.appendChild(field("Où postuler", cl.ouPostuler));
+      clList.appendChild(c);
+    });
+    clCount.textContent = shown + " club(s) affiché(s)";
+  }
+  clSport.addEventListener("change", renderClubs);
+  renderClubs();
+
+  // ---------- Module 3 : LinkedIn ----------
+  var role = document.getElementById("li-role");
+  var sport = document.getElementById("li-sport");
+  var ville = document.getElementById("li-ville");
+  var type = document.getElementById("li-type");
+  var out = document.getElementById("li-query");
+  var copyBtn = document.getElementById("li-copy");
+  var openBtn = document.getElementById("li-open");
+
+  (window.LINKEDIN_ROLES || []).forEach(function (r) { role.appendChild(el("option", null, r)); });
+  (window.LINKEDIN_SPORTS || []).forEach(function (s) { sport.appendChild(el("option", null, s)); });
+
+  function buildQuery() {
+    var t = window.LINKEDIN_TEMPLATES || {};
+    var fn = t[type.value];
+    var q = "";
+    if (fn) {
+      q = type.value === "profilDuMetier"
+        ? fn(role.value, sport.value, ville.value.trim())
+        : fn(ville.value.trim());
+    }
+    out.textContent = q;
+    var base = "https://www.linkedin.com/search/results/people/?keywords=" + encodeURIComponent(q);
+    openBtn.dataset.url = base;
+  }
+
+  [role, sport, ville, type].forEach(function (s) { s.addEventListener("change", buildQuery); });
+  ville.addEventListener("input", buildQuery);
+  buildQuery();
+
+  copyBtn.addEventListener("click", function () {
+    var q = out.textContent;
+    if (!q) return;
+    if (navigator.clipboard) {
+      navigator.clipboard.writeText(q);
+    } else {
+      var ta = document.createElement("textarea");
+      ta.value = q;
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand("copy");
+      document.body.removeChild(ta);
+    }
+    copyBtn.textContent = "Copié ✓";
+    setTimeout(function () { copyBtn.textContent = "Copier la requête"; }, 1500);
+  });
+
+  openBtn.addEventListener("click", function () {
+    if (openBtn.dataset.url) window.open(openBtn.dataset.url, "_blank", "noopener");
+  });
+})();

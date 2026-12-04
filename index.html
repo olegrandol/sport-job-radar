@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Radar Emploi Sport &amp; Événementiel</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header>
+    <h1>🎯 Radar Emploi — Sport &amp; Événementiel</h1>
+    <p>Outil de veille pour la recherche d'emploi dans l'événementiel sportif et le management sportif (France, 2026-2028).</p>
+  </header>
+
+  <div class="tabs">
+    <button class="active" data-target="panel-events">📅 Événements 2026-2028</button>
+    <button data-target="panel-clubs">🚀 Clubs en montée vers le pro</button>
+    <button data-target="panel-linkedin">🔍 Générateur LinkedIn</button>
+  </div>
+
+  <section id="panel-events" class="panel active">
+    <div class="controls">
+      <input type="text" id="ev-search" placeholder="Filtrer par nom, sport, lieu, type..." />
+      <span class="count" id="ev-count"></span>
+    </div>
+    <div class="cards" id="ev-list"></div>
+    <div class="note">
+      💡 Les comités d'organisation recrutent 12 à 24 mois <strong>avant</strong> l'événement.
+      Priorisez les événements dont la fenêtre de recrutement est <strong>ouverte maintenant</strong>.
+      Données indicatives : vérifiez toujours sur le site officiel de l'organisateur.
+    </div>
+  </section>
+
+  <section id="panel-clubs" class="panel">
+    <div class="controls">
+      <select id="cl-sport"></select>
+      <span class="count" id="cl-count"></span>
+    </div>
+    <div class="cards" id="cl-list"></div>
+    <div class="note">
+      💡 Un club qui monte en pro ou semi-pro doit créer ou renforcer son service de communication,
+      billetterie et événementiel. C'est le meilleur moment pour postuler : avant que la structure ne soit en place.
+      Les classements changent chaque semaine — suivez les sites des ligues pour actualiser la liste.
+    </div>
+  </section>
+
+  <section id="panel-linkedin" class="panel">
+    <div class="builder">
+      <label>Type de recherche
+        <select id="li-type">
+          <option value="profilDuMetier">Profils du métier (réseauter avec des gens du secteur)</option>
+          <option value="recruteursSport">Recruteurs du secteur sportif</option>
+          <option value="employeursCibles">Employeurs cibles (agences, stades, comités)</option>
+          <option value="dirigeantsClubs">Dirigeants de clubs</option>
+        </select>
+      </label>
+      <label>Métier recherché
+        <select id="li-role"></select>
+      </label>
+      <label>Sport
+        <select id="li-sport"></select>
+      </label>
+      <label>Ville / Région
+        <input type="text" id="li-ville" placeholder="ex : Paris, Lyon, Nantes..." />
+      </label>
+      <div class="query-box" id="li-query"></div>
+      <div class="query-actions">
+        <button id="li-copy">Copier la requête</button>
+        <button id="li-open" class="secondary">Ouvrir dans LinkedIn →</button>
+      </div>
+    </div>
+    <div class="tips">
+      <h4>Méthode de prospection recommandée (légale et efficace)</h4>
+      <ul>
+        <li><span class="warn">⚠️ Pas de scraping/bot LinkedIn</span> : c'est interdit par leurs CGU. Utilisez la recherche manuelle + les requêtes générées ci-dessus.</li>
+        <li>Envoyez <strong>10 invitations/jour</strong> avec un message court et personnalisé (2-3 phrases max, mention d'un événement précis).</li>
+        <li>Activez les <strong>alertes LinkedIn Jobs</strong> sur "événementiel sport", "chargé de communication club", "billetterie".</li>
+        <li>Complétez avec les pages <strong>"Carrières"</strong> des organisateurs (ASO, FFT, LNR, stades, agences).</li>
+        <li>Faites du bénévolat sur un événement (test events, tournois locaux) : c'est la voie d'entrée la plus rapide dans le secteur.</li>
+      </ul>
+    </div>
+  </section>
+
+  <script src="data/events.js"></script>
+  <script src="data/clubs.js"></script>
+  <script src="data/linkedin.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
