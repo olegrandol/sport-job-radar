@@ -468,16 +468,32 @@
   }
 
   var todo = loadTodo();
-  var dejaVisite = false;
-  try { dejaVisite = !!localStorage.getItem(TD_KEY); } catch (e) { dejaVisite = true; }
-  if (!dejaVisite && !todo.length) {
-    todo.push({
-      text: "Corriger l'URL du portfolio dans le Linktree : sportgraphisme35.my.canva.site (le lien actuel, sportgrahisme35..., renvoie une erreur 404 — il manque un t)",
-      cat: "Autre",
-      due: "",
-      done: false
+  var TD_SEED = "radar-todo-seed-v1";
+  var PRE_LISTE = [
+    { cat: "Portfolio", text: "Corriger l'URL du portfolio dans le Linktree : sportgraphisme35.my.canva.site (le lien actuel, sportgrahisme35..., renvoie une erreur 404 — il manque un t)" },
+    { cat: "Portfolio", text: "Linktree : réécrire la bio (Graphisme sportif — affiches, cartons de scores, couverture de matchs — Ille-et-Vilaine) et passer Portfolio en premier lien" },
+    { cat: "Portfolio", text: "Portfolio : ajouter le bloc Qui je suis / ce que je cherche (nom, Master 2 management du sport à Rennes, objectif)" },
+    { cat: "Portfolio", text: "Portfolio : chiffrer chaque projet (vues moyennes des stories, abonnés des comptes clients, partages)" },
+    { cat: "Portfolio", text: "Portfolio : nommer les clubs et dater les projets (ASCR nommée, saison 2025-2026...)" },
+    { cat: "Portfolio", text: "Portfolio : corriger les fautes de typographie (stories, STORY - MATCH DAY, cohérence des capitales)" },
+    { cat: "Portfolio", text: "Portfolio : ajouter une méta-description dans les paramètres du site Canva (aperçu des liens WhatsApp/LinkedIn)" },
+    { cat: "Portfolio", text: "CV : passer le CV en PDF téléchargeable plutôt que lien Canva" },
+    { cat: "Instagram", text: "Instagram : trancher entre sportgraphisme35 et footballgraphisme35 (fusionner ou se référencer mutuellement)" },
+    { cat: "Instagram", text: "Instagram : publier le carton de score dans l'heure après le coup de sifflet" },
+    { cat: "Instagram", text: "Instagram : transformer les meilleurs moments en Reels (7-15 s + carton de score, le soir même)" },
+    { cat: "Instagram", text: "Instagram : taguer les joueurs et le club adverse sur les cartons de score" },
+    { cat: "Instagram", text: "Instagram : ajouter le watermark @sportgraphisme35 sur chaque visuel" },
+    { cat: "Instagram", text: "Instagram : chaque fin de mois, regarder les stats (portée non-abonnés, partages) et refaire les formats qui marchent" }
+  ];
+  var dejaSeede = false;
+  try { dejaSeede = !!localStorage.getItem(TD_SEED); } catch (e) { dejaSeede = true; }
+  if (!dejaSeede) {
+    PRE_LISTE.forEach(function (item) {
+      var present = todo.some(function (td) { return td.text === item.text; });
+      if (!present) todo.push({ text: item.text, cat: item.cat, due: "", done: false });
     });
     saveTodo();
+    try { localStorage.setItem(TD_SEED, "1"); } catch (e) { /* stockage indisponible */ }
   }
   var tdList = document.getElementById("td-list");
   var tdCount = document.getElementById("td-count");
