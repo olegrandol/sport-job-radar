@@ -131,6 +131,13 @@
   clSport.addEventListener("change", renderClubs);
   renderClubs();
 
+  var clCheck = document.getElementById("cl-check");
+  if (clCheck) {
+    clCheck.textContent = lastcheck
+      ? "Fiches vérifiées le " + lastcheck + " — mise à jour manuelle : à refaire en mars-juin (période des montées), voir l'issue du lundi"
+      : "Fiches mises à jour manuellement — à re-vérifier en mars-juin (période des montées)";
+  }
+
   // ---------- Module 3 : LinkedIn ----------
   var role = document.getElementById("li-role");
   var sport = document.getElementById("li-sport");
