@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Radar Emploi Sport &amp; Événementiel</title>
-  <link rel="stylesheet" href="styles.css?v=8" />
+  <link rel="stylesheet" href="styles.css?v=9" />
 </head>
 <body>
   <header>
@@ -139,8 +139,12 @@
       </div>
       <div class="query-actions">
         <button id="cd-add">Ajouter</button>
+        <button id="cd-export" class="secondary">💾 Sauvegarder (fichier)</button>
+        <button id="cd-import" class="secondary">📂 Restaurer</button>
+        <input type="file" id="cd-file" accept=".json,application/json" hidden />
         <button id="cd-clear" class="secondary">Vider le suivi</button>
       </div>
+      <p class="count" id="cd-sauvegarde"></p>
     </div>
     <div class="controls">
       <select id="cd-filter">
@@ -154,9 +158,12 @@
     </div>
     <div class="cards" id="cd-list"></div>
     <div class="note">
-      💡 <strong>Le suivi reste dans ce navigateur</strong> (aucune donnée envoyée ailleurs). Le réflexe :
-      chaque candidature envoyée = une fiche ici, avec une date de relance à +2 semaines. Quand la date
-      arrive, la fiche passe en rouge : relancer. La relance vaut souvent mieux que la candidature elle-même.
+      💡 <strong>Le suivi reste dans ce navigateur</strong> (aucune donnée envoyée ailleurs). Après chaque
+      modification, le compteur sous le formulaire indique les changements non sauvegardés :
+      cliquez <strong>💾 Sauvegarder (fichier)</strong> pour télécharger une copie JSON, et
+      <strong>📂 Restaurer</strong> pour la recharger (autre ordinateur, ou après un nettoyage du navigateur).
+      Le réflexe : chaque candidature envoyée = une fiche, relance à +2 semaines. Quand la date arrive,
+      la fiche passe en rouge : relancer. La relance vaut souvent mieux que la candidature elle-même.
     </div>
   </section>
 
@@ -195,6 +202,6 @@
   <script src="data/clubs.js"></script>
   <script src="data/linkedin.js"></script>
   <script src="data/ascr.js"></script>
-  <script src="app.js?v=8"></script>
+  <script src="app.js?v=9"></script>
 </body>
 </html>

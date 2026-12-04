@@ -262,6 +262,7 @@
 
   // ---------- Module 5 : candidatures (localStorage) ----------
   var CD_KEY = "radar-candidatures-v1";
+  var CD_META_KEY = "radar-candidatures-meta-v1";
   var STATUTS = ["Envoyée", "Relancée", "Entretien", "Refusée"];
 
   function loadCand() {
@@ -270,8 +271,21 @@
   function saveCand() {
     try { localStorage.setItem(CD_KEY, JSON.stringify(cand)); } catch (e) { /* stockage indisponible */ }
   }
+  function loadMeta() {
+    try { return JSON.parse(localStorage.getItem(CD_META_KEY)) || { modifs: 0, lastExport: null }; }
+    catch (e) { return { modifs: 0, lastExport: null }; }
+  }
+  function saveMeta() {
+    try { localStorage.setItem(CD_META_KEY, JSON.stringify(cdMeta)); } catch (e) { /* stockage indisponible */ }
+  }
+  function touchMeta() {
+    cdMeta.modifs = (cdMeta.modifs || 0) + 1;
+    saveMeta();
+    renderBackupLine();
+  }
 
   var cand = loadCand();
+  var cdMeta = loadMeta();
   var cdList = document.getElementById("cd-list");
   var cdCount = document.getElementById("cd-count");
   var cdFilter = document.getElementById("cd-filter");
@@ -312,6 +326,7 @@
       sel.addEventListener("change", function () {
         cd.statut = sel.value;
         saveCand();
+        touchMeta();
         renderCand();
       });
       actions.appendChild(sel);
@@ -319,6 +334,7 @@
       del.addEventListener("click", function () {
         cand.splice(idx, 1);
         saveCand();
+        touchMeta();
         renderCand();
       });
       actions.appendChild(del);
@@ -348,6 +364,7 @@
       statut: "Envoyée"
     });
     saveCand();
+    touchMeta();
     ["cd-employeur", "cd-poste", "cd-relance"].forEach(function (id) { document.getElementById(id).value = ""; });
     renderCand();
   });
@@ -357,10 +374,71 @@
     if (confirm("Vider tout le suivi des candidatures ?")) {
       cand = [];
       saveCand();
+      touchMeta();
       renderCand();
     }
   });
 
   cdFilter.addEventListener("change", renderCand);
+
+  function renderBackupLine() {
+    var line = document.getElementById("cd-sauvegarde");
+    if (!line) return;
+    var d = cdMeta.lastExport ? new Date(cdMeta.lastExport).toLocaleString("fr-FR") : "jamais";
+    line.textContent = "💾 Dernière sauvegarde fichier : " + d +
+      (cdMeta.modifs > 0 ? " — ⚠️ " + cdMeta.modifs + " modification(s) non sauvegardée(s)" : " — à jour");
+  }
+
+  document.getElementById("cd-export").addEventListener("click", function () {
+    if (!cand.length) return;
+    var t = new Date();
+    var pad = function (n) { return String(n).padStart(2, "0"); };
+    var name = "candidatures-" + t.getFullYear() + pad(t.getMonth() + 1) + pad(t.getDate()) + ".json";
+    var blob = new Blob([JSON.stringify(cand, null, 2)], { type: "application/json" });
+    var a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = name;
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    URL.revokeObjectURL(a.href);
+    cdMeta = { modifs: 0, lastExport: t.toISOString() };
+    saveMeta();
+    renderBackupLine();
+  });
+
+  var fileEl = document.getElementById("cd-file");
+  document.getElementById("cd-import").addEventListener("click", function () { fileEl.click(); });
+  fileEl.addEventListener("change", function () {
+    var f = fileEl.files[0];
+    if (!f) return;
+    var r = new FileReader();
+    r.onload = function () {
+      var data;
+      try { data = JSON.parse(r.result); } catch (e) { alert("Fichier illisible : JSON attendu."); return; }
+      if (!Array.isArray(data)) { alert("Fichier invalide : liste de candidatures attendue."); return; }
+      var clean = data.filter(function (x) { return x && typeof x === "object"; }).map(function (x) {
+        return {
+          employeur: String(x.employeur || ""),
+          poste: String(x.poste || ""),
+          type: String(x.type || "Autre"),
+          date: String(x.date || ""),
+          relance: String(x.relance || ""),
+          statut: STATUTS.indexOf(x.statut) !== -1 ? x.statut : "Envoyée"
+        };
+      });
+      if (!confirm("Remplacer le suivi actuel (" + cand.length + " fiche(s)) par le fichier (" + clean.length + " fiche(s)) ?")) return;
+      cand = clean;
+      saveCand();
+      cdMeta = { modifs: 0, lastExport: new Date().toISOString() };
+      saveMeta();
+      renderCand();
+      renderBackupLine();
+    };
+    r.readAsText(f);
+    fileEl.value = "";
+  });
+
   renderCand();
+  renderBackupLine();
 })();

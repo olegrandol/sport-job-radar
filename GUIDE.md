@@ -74,6 +74,7 @@ Ton tableau de suivi, enregistré **dans ton navigateur** (aucune donnée ne sor
 - Employeur, poste/objet, type (événement, club, collectivité, comité, agence, LinkedIn)
 - Date d'envoi et **date de relance prévue**
 - Statut changeable en un clic : Envoyée → Relancée → Entretien / Refusée
+- **Sauvegarde externe** : après chaque modification, le compteur sous le formulaire indique les changements non sauvegardés — clique sur **💾 Sauvegarder (fichier)** pour télécharger une copie JSON, et **📂 Restaurer** pour la recharger (autre ordinateur, ou après un nettoyage du navigateur). Réflexe : exporter une fois par semaine.
 
 ### Le réflexe
 > Chaque candidature envoyée = une fiche, avec une **relance à +2 semaines**. Quand la date arrive, la fiche passe en rouge : relancer.
