@@ -17,6 +17,7 @@
     <button class="active" data-target="panel-events">📅 Événements 2026-2028</button>
     <button data-target="panel-clubs">🚀 Clubs en montée vers le pro</button>
     <button data-target="panel-linkedin">🔍 Générateur LinkedIn</button>
+    <button data-target="panel-ascr">⚽ ASCR</button>
   </div>
 
   <section id="panel-events" class="panel active">
@@ -97,10 +98,26 @@
     </div>
   </section>
 
+  <section id="panel-ascr" class="panel">
+    <div class="cards" id="ascr-card"></div>
+    <div class="tips">
+      <h4>🎲 Le saviez-vous ?</h4>
+      <ul id="ascr-saviezvous"></ul>
+    </div>
+    <div class="builder">
+      <h4>⚡ Idée du jour (fun, mais racontable en entretien)</h4>
+      <p class="count" id="ascr-idee"></p>
+      <div class="query-actions">
+        <button id="ascr-draw">Une autre idée 🎲</button>
+      </div>
+    </div>
+  </section>
+
   <script src="data/lastcheck.js"></script>
   <script src="data/events.js"></script>
   <script src="data/clubs.js"></script>
   <script src="data/linkedin.js"></script>
+  <script src="data/ascr.js"></script>
   <script src="app.js"></script>
 </body>
 </html>

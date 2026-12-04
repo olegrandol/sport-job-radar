@@ -180,4 +180,48 @@
   openBtn.addEventListener("click", function () {
     if (openBtn.dataset.url) window.open(openBtn.dataset.url, "_blank", "noopener");
   });
+
+  // ---------- Module 4 : le coin ASCR ----------
+  var ascr = window.ASCR;
+  if (ascr) {
+    var ascrCard = document.getElementById("ascr-card");
+    var c = el("div", "card");
+    c.appendChild(el("h3", null, "⚽ " + ascr.nom));
+    c.appendChild(badge(ascr.sportPrincipal, "ok"));
+    c.appendChild(badge(ascr.equipes, ""));
+    c.appendChild(field("Sections", ascr.sections.join(" · ")));
+    c.appendChild(field("Stade", ascr.stade));
+    c.appendChild(field("Affiliation", ascr.district));
+    var links = el("div", "ascr-links");
+    [
+      ["Site du club", ascr.reseaux.site],
+      ["Instagram", ascr.reseaux.instagram],
+      ["Calendrier & résultats (FFF)", ascr.reseaux.calendrier]
+    ].forEach(function (p) {
+      var a = el("a", null, p[0] + " →");
+      a.href = p[1];
+      a.target = "_blank";
+      a.rel = "noopener";
+      links.appendChild(a);
+    });
+    c.appendChild(links);
+    ascrCard.appendChild(c);
+
+    var sv = document.getElementById("ascr-saviezvous");
+    ascr.leSaviezVous.forEach(function (f) { sv.appendChild(el("li", null, f)); });
+
+    var ideeEl = document.getElementById("ascr-idee");
+    var drawBtn = document.getElementById("ascr-draw");
+    var lastIdee = -1;
+    function drawIdee() {
+      var i;
+      do {
+        i = Math.floor(Math.random() * ascr.ideesTerrain.length);
+      } while (ascr.ideesTerrain.length > 1 && i === lastIdee);
+      lastIdee = i;
+      ideeEl.textContent = ascr.ideesTerrain[i];
+    }
+    drawBtn.addEventListener("click", drawIdee);
+    drawIdee();
+  }
 })();
