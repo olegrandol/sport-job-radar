@@ -1,0 +1,57 @@
+name: Actualisation hebdomadaire
+
+on:
+  schedule:
+    - cron: "0 7 * * 1" # chaque lundi 7h UTC (8h heure de Paris)
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+  issues: write
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Mettre a jour la date de verification
+        run: |
+          DATE=$(date -u +%d/%m/%Y)
+          echo "window.LASTCHECK = \"${DATE}\";" > data/lastcheck.js
+          git config user.name "weekly-bot"
+          git config user.email "actions@github.com"
+          git add data/lastcheck.js
+          if git diff --cached --quiet; then
+            echo "Rien a changer"
+          else
+            git commit -m "chore: verification hebdo des donnees (${DATE})"
+            git push
+          fi
+
+      - name: Rappel de mise a jour (issue)
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          cat > /tmp/body.md <<'EOF'
+          ## Rappel hebdomadaire — vérifier les données du Radar Emploi
+
+          ### À vérifier cette semaine
+          - [ ] Classements fin de saison si période mars-juin (National 1, Fédérale 2/3, NM1, Proligue, Élite volley) → `data/clubs.js`
+          - [ ] Page emploi de Rennes Métropole : https://metropole.rennes.fr (rubrique emploi) → nouvelles offres ?
+          - [ ] Nouvelles annonces événementiel/féminin/e-sport repérées via LinkedIn Jobs → ajouter aux cibles
+          - [ ] Dates d'événements modifiées → `data/events.js`
+          - [ ] Candidatures envoyées cette semaine ? Relances faites ?
+
+          ### Règles de saison
+          - **Montées en pro** : décidées avril-juin → candidatures mars-juillet
+          - **Rennes Métropole** : recrutements toute l'année, pics mars-avril et juin
+
+          *Issue automatique générée chaque lundi par l'action GitHub.*
+          EOF
+          gh issue list --state open --json number,title --jq '.[] | select(.title | startswith("🗓️")) | .number' > /tmp/issues.txt
+          if [ -s /tmp/issues.txt ]; then
+            for n in $(cat /tmp/issues.txt); do gh issue comment "$n" --body-file /tmp/body.md; done
+          else
+            gh issue create --title "🗓️ Mise à jour hebdomadaire des données" --body-file /tmp/body.md
+          fi

@@ -4,6 +4,12 @@
   var events = window.EVENTS_DATA || [];
   var clubs = window.CLUBS_DATA || [];
 
+  var lastcheck = window.LASTCHECK;
+  if (lastcheck) {
+    var lc = document.getElementById("lastcheck");
+    if (lc) lc.textContent = "Données vérifiées le " + lastcheck + " — rappel hebdo automatique chaque lundi (issues du dépôt)";
+  }
+
   var tabs = document.querySelectorAll(".tabs button");
   var panels = document.querySelectorAll(".panel");
   tabs.forEach(function (btn) {
