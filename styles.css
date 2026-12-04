@@ -112,6 +112,9 @@ header p { color: var(--muted); font-size: 0.95rem; margin-bottom: 20px; }
 .ascr-cl-resume { color: var(--muted); font-size: 0.9rem; margin: 0; }
 .ascr-cl a { color: var(--accent); text-decoration: none; font-size: 0.9rem; }
 .ascr-cl a:hover { text-decoration: underline; }
+.club-links { display: flex; gap: 16px; flex-wrap: wrap; margin-top: 8px; }
+.club-links a { color: var(--accent); text-decoration: none; font-size: 0.9rem; }
+.club-links a:hover { text-decoration: underline; }
 .ascr-liens { margin: 0; padding-left: 18px; display: flex; flex-direction: column; gap: 8px; }
 .ascr-liens a { color: var(--accent); text-decoration: none; font-size: 0.9rem; }
 .ascr-liens a:hover { text-decoration: underline; }

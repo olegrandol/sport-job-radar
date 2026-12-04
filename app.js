@@ -124,6 +124,17 @@
       c.appendChild(field("Contexte", cl.contexte));
       if (cl.periodeCle) c.appendChild(field("Période clé", cl.periodeCle));
       c.appendChild(field("Où postuler", cl.ouPostuler));
+      if (cl.liens) {
+        var lk = el("div", "club-links");
+        cl.liens.forEach(function (l) {
+          var a = el("a", null, "🔗 " + l.label);
+          a.href = l.url;
+          a.target = "_blank";
+          a.rel = "noopener";
+          lk.appendChild(a);
+        });
+        c.appendChild(lk);
+      }
       clList.appendChild(c);
     });
     clCount.textContent = shown + " club(s) affiché(s)";
