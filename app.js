@@ -227,8 +227,19 @@
       });
       var maj = document.getElementById("ascr-classements-maj");
       maj.textContent = "Snapshot du " + classements.maj + " (saison " + classements.saison +
-        ") — seuls les classements D1 sont mis à jour chaque semaine ; les autres évoluent en direct sur les liens FFF.";
+        ") — classement D1 mis à jour chaque semaine (automatique) ; les autres évoluent en direct sur les liens FFF.";
     }
+
+    var liensBox = document.getElementById("ascr-liens");
+    (ascr.liensToutesEquipes || []).forEach(function (l) {
+      var li = el("li");
+      var a = el("a", null, l.label + " →");
+      a.href = l.url;
+      a.target = "_blank";
+      a.rel = "noopener";
+      li.appendChild(a);
+      liensBox.appendChild(li);
+    });
 
     var sv = document.getElementById("ascr-saviezvous");
     ascr.leSaviezVous.forEach(function (f) { sv.appendChild(el("li", null, f)); });

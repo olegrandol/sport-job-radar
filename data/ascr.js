@@ -21,7 +21,7 @@ window.ASCR = {
         equipe: "Seniors 1 (équipe A)",
         championnat: "District 1 — Groupe C",
         rang: "3e",
-        resume: "16 pts en 8 j. (5V-1N-2D, 19 bp / 10 bc), ex æquo avec Cesson OC (2e) à la différence de buts — à 4 pts du leader AS Vitré. 3 joueurs de l'ASCR dans le top 10 des buteurs du groupe (dont Marius Le Vaillant, 5 buts, 3e).",
+        resume: "16 pts en 8 j. (5V-1N-2D, 19 bp / 10 bc). Leader : AS VITRÉ (C) (20 pts), écart : 4 pts. Meilleur buteur du club : Marius LE VAILLANT (5 buts, 3e du groupe) ; 3 joueur(s) du club dans le top 10.",
         lien: "https://live.newsouest.fr/sports/foot-district-35-bis/35-division-1-groupe-c-"
       },
       {
@@ -41,6 +41,24 @@ window.ASCR = {
       }
     ]
   },
+  liensToutesEquipes: [
+    {
+      label: "Toutes les équipes du club (FFF) — 18 équipes, résultats et calendrier équipe par équipe",
+      url: "https://epreuves.fff.fr/competition/club/500029-a-s-cheminots-rennais/equipes.html"
+    },
+    {
+      label: "Calendrier complet du club (FFF) — tous les matchs à venir, toutes catégories",
+      url: "https://epreuves.fff.fr/competition/club/500029-a-s-cheminots-rennais/information.html"
+    },
+    {
+      label: "Matchs de la semaine, toutes équipes (SportCorico) — horaires, scores en direct",
+      url: "https://www.sportcorico.com/clubs/as-cheminots-rennais"
+    },
+    {
+      label: "District Ille-et-Vilaine — tous les classements et résultats du département (FFF)",
+      url: "https://epreuves.fff.fr/ligue-et-district/73"
+    }
+  ],
   leSaviezVous: [
     "Le club doit son nom aux cheminots de la SNCF : l'ASCR fait partie de la grande famille des clubs d'entreprises cheminotes, une histoire qui remonte à plusieurs décennies à Rennes.",
     "3 sports sous un même toit : football, futsal ET football gaélique — l'irlandais du club est à Rennes, pas à Dublin.",

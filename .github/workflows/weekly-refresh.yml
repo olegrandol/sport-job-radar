@@ -15,13 +15,16 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
+      - name: Mettre a jour le classement ASCR (D1 Groupe C)
+        run: node scripts/update-ascr-standings.mjs
+
       - name: Mettre a jour la date de verification
         run: |
           DATE=$(date -u +%d/%m/%Y)
           echo "window.LASTCHECK = \"${DATE}\";" > data/lastcheck.js
           git config user.name "weekly-bot"
           git config user.email "actions@github.com"
-          git add data/lastcheck.js
+          git add data/lastcheck.js data/ascr.js
           if git diff --cached --quiet; then
             echo "Rien a changer"
           else
