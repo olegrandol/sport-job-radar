@@ -12,7 +12,10 @@ window.LINKEDIN_ROLES = [
   "Directeur de la communication",
   "Chargé de sponsoring",
   "Responsable commercial & hospitality",
-  "Chef de projet digital sport"
+  "Chef de projet digital sport",
+  "Chargé de communication e-sport",
+  "Responsable communication sport féminin",
+  "Chargé de mission sport (collectivité)"
 ];
 
 window.LINKEDIN_SPORTS = [
@@ -27,7 +30,12 @@ window.LINKEDIN_SPORTS = [
   "golf",
   "automobile",
   "athlétisme",
-  "natation"
+  "natation",
+  "e-sport",
+  "esport",
+  "sport féminin",
+  "football féminin",
+  "handball féminin"
 ];
 
 window.LINKEDIN_TEMPLATES = {

@@ -1,8 +1,30 @@
 // Veille des clubs susceptibles de monter en pro / semi-pro + employeurs institutionnels bretons.
-// IMPORTANT : les montées sont décidées EN FIN DE SAISON (avril-juin). La fenêtre utile de
-// candidature est donc mars -> juillet (avant la reprise de la saison pro suivante).
+// Surveillance renforcée : Rennes Métropole (⭐ en tête).
+// IMPORTANT : les montées sont décidées EN FIN DE SAISON (avril-juin). Fenêtre de candidature : mars -> juillet.
 // ⚠️ Vérifier les classements fin de saison sur les sites des ligues (LNB, LNR, FFHB, etc.).
 window.CLUBS_DATA = [
+  {
+    "club": "⭐ Rennes Métropole & Ville de Rennes - Direction des sports et événementiel",
+    "sport": "Institutionnel",
+    "ligueActuelle": "Collectivité (service public territorial)",
+    "cible": "Chargé/responsable de missions sportives, coordinateur événementiel, gestion d'équipements (Roazhon Park, COSEC...)",
+    "contexte": "SURVEILLANCE RENFORCÉE - c'est l'employeur public n°1 du sport à Rennes : accueil des grands événements (Tout Rennes Court, Marathon Vert, Route du Rhum départ 2026 proche), subventions aux clubs, sport-santé, gestion de salles. Recruteur naturel des profils STAPS management (contractuel + concours territoriaux).",
+    "ouPostuler": "metropole.rennes.fr (rubrique emploi) + Ville de Rennes + page LinkedIn 'Rennes Métropole' à suivre + alertes LinkedIn Jobs sur 'Rennes Métropole sport événementiel'",
+    "statut": "Postes permanents - à surveiller en continu",
+    "zone": "Rennes",
+    "periodeCle": "Recrutements toute l'année + pics mars-avril (après les votes budgétaires) et juin (départs en retraite/renforts été)"
+  },
+  {
+    "club": "Collectivités bretonnes (Région Bretagne, départements, grandes villes)",
+    "sport": "Institutionnel",
+    "ligueActuelle": "Services des sports / événementiel",
+    "cible": "Chargé/responsable de missions sportives",
+    "contexte": "Même logique que Rennes Métropole, à l'échelle régionale et départementale (accueil d'événements, équipements, subventions). Concours territoriaux = porte d'entrée classique.",
+    "ouPostuler": "bretagne.bzh, sites des départements (ille-et-vilaine.fr...), CNFPT pour les concours",
+    "statut": "Postes permanents",
+    "zone": "Bretagne",
+    "periodeCle": "Toute l'année + pics mars-avril"
+  },
   {
     "club": "RC Vannes",
     "sport": "Rugby",
@@ -178,17 +200,6 @@ window.CLUBS_DATA = [
     "ouPostuler": "Sites des clubs / LinkedIn",
     "statut": "À suivre",
     "periodeCle": "Fin de saison : montées décidées avril-juin, recrutements mars-juillet, prise de poste juillet-août"
-  },
-  {
-    "club": "Collectivités bretonnes (Rennes Métropole, Ville de Rennes, Région Bretagne)",
-    "sport": "Institutionnel",
-    "ligueActuelle": "Services des sports / événementiel",
-    "cible": "Postes de chargé/responsable de missions sportives",
-    "contexte": "Les collectivités financent et organisent une grande partie du sport local : accueil de grands événements, subventions aux clubs, sport-santé. Recruteurs naturels des profils STAPS management (concours ou contractuel).",
-    "ouPostuler": "Sites carrières des collectivités (metropole.rennes.fr, bretagne.bzh) / concours territoriaux",
-    "statut": "Postes permanents",
-    "zone": "Rennes",
-    "periodeCle": "Recrutements toute l'année + pics après les agréments budgétaires (mars-avril)"
   },
   {
     "club": "CROS Bretagne / CDOS 35 et comités départementaux",

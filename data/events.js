@@ -1,9 +1,90 @@
 // Base des événements sportifs 2026-2028. Priorité Bretagne / Ille-et-Vilaine / Rennes.
-// Champs : nom, sport, date, lieu, zone (Rennes/Ille-et-Vilaine/Bretagne/France/International),
-// portee (Locale/Départementale/Régionale/Nationale/Internationale), employeursAmont,
-// fenetreRecrutement, type, site.
+// Inclut sport féminin et e-sport (secteurs en croissance avec postes à créer).
+// Champs : nom, sport, date, lieu, zone, portee, employeursAmont, fenetreRecrutement, type, site.
 // ⚠️ Données indicatives : vérifier les dates et employeurs sur les sites officiels.
 window.EVENTS_DATA = [
+  {
+    "nom": "Matchs D1 Arkema - Stade Rennais Féminines",
+    "sport": "Football féminin",
+    "date": "Septembre - mai (chaque saison)",
+    "lieu": "Rennes (Roazhon Park / Piverdière)",
+    "zone": "Rennes",
+    "portee": "Nationale",
+    "employeursAmont": [
+      "Stade Rennais FC (section féminine)",
+      "LFP / D1 Arkema",
+      "Prestataires hospitalité"
+    ],
+    "fenetreRecrutement": "Postes permanents + renforts mai-août avant chaque saison - le football féminin pro est en forte croissance (nouveaux postes com/médias/billetterie)",
+    "type": "Sport féminin - croissance",
+    "site": "https://www.stade-rennais.com"
+  },
+  {
+    "nom": "Tournoi des 6 Nations féminin (matchs en France)",
+    "sport": "Rugby féminin",
+    "date": "mars - avril (chaque année)",
+    "lieu": "Stades français (dont Roazhon Park et La Défense Arena selon éditions)",
+    "zone": "France",
+    "portee": "Internationale",
+    "employeursAmont": [
+      "FFR",
+      "6 Nations Rugby",
+      "Villes hôtes",
+      "Prestataires"
+    ],
+    "fenetreRecrutement": "Postes permanents FFR + missions 3-4 mois avant - le rugby féminin professionnelise vite (contrats fédéraux, licences clubs)",
+    "type": "Sport féminin - croissance",
+    "site": "https://www.france.rugby"
+  },
+  {
+    "nom": "Brest Bretagne Handball (D1 féminine)",
+    "sport": "Handball féminin",
+    "date": "Septembre - juin (chaque saison)",
+    "lieu": "Brest (Arena / Salle Marcel-Cerdan)",
+    "zone": "Bretagne",
+    "portee": "Nationale",
+    "employeursAmont": [
+      "Brest Bretagne Handball (club pro féminin de D1)",
+      "Partenaires locaux",
+      "FFHB"
+    ],
+    "fenetreRecrutement": "Postes permanents + missions d'été - club de premier plan du handball féminin français",
+    "type": "Sport féminin - croissance",
+    "site": "https://www.brestbretagnehandball.fr"
+  },
+  {
+    "nom": "Landerneau Basket (LF2 féminine)",
+    "sport": "Basketball féminin",
+    "date": "Septembre - avril (chaque saison)",
+    "lieu": "Landerneau (Finistère)",
+    "zone": "Bretagne",
+    "portee": "Nationale",
+    "employeursAmont": [
+      "Landerneau Basket (club professionnel féminin)",
+      "Partenaires bretons",
+      "FFBB"
+    ],
+    "fenetreRecrutement": "Postes permanents + renforts d'été",
+    "type": "Sport féminin - croissance",
+    "site": "https://landerneau-basket.com"
+  },
+  {
+    "nom": "LFL & e-sport français (League of Legends, Rocket League...)",
+    "sport": "E-sport",
+    "date": "Janvier - septembre (saisons printemps + été)",
+    "lieu": "Paris et salles françaises ( finales en grande salle : LDLC Arena, Paris La Défense Arena...)",
+    "zone": "France",
+    "portee": "Nationale",
+    "employeursAmont": [
+      "LFL / Riot Games France",
+      "Clubs français (Karmine Corp, Team Vitality, Team BDS, KRL...)",
+      "Agences esport",
+      "France Esports (fédération)"
+    ],
+    "fenetreRecrutement": "Postes permanents dans les clubs + missions événementielles avant chaque split/finales - secteur en croissance où les profils com/événementiel sont rares",
+    "type": "E-sport - croissance",
+    "site": "https://lolesports.com"
+  },
   {
     "nom": "Tout Rennes Court 2026 (45e édition)",
     "sport": "Course à pied",
