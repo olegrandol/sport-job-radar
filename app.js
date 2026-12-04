@@ -468,6 +468,17 @@
   }
 
   var todo = loadTodo();
+  var dejaVisite = false;
+  try { dejaVisite = !!localStorage.getItem(TD_KEY); } catch (e) { dejaVisite = true; }
+  if (!dejaVisite && !todo.length) {
+    todo.push({
+      text: "Corriger l'URL du portfolio dans le Linktree : sportgraphisme35.my.canva.site (le lien actuel, sportgrahisme35..., renvoie une erreur 404 — il manque un t)",
+      cat: "Autre",
+      due: "",
+      done: false
+    });
+    saveTodo();
+  }
   var tdList = document.getElementById("td-list");
   var tdCount = document.getElementById("td-count");
   var tdFilter = document.getElementById("td-filter");
