@@ -115,6 +115,7 @@
       c.appendChild(field("Ligue actuelle", cl.ligueActuelle));
       c.appendChild(field("Cible", cl.cible));
       c.appendChild(field("Contexte", cl.contexte));
+      if (cl.periodeCle) c.appendChild(field("Période clé", cl.periodeCle));
       c.appendChild(field("Où postuler", cl.ouPostuler));
       clList.appendChild(c);
     });
