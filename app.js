@@ -117,6 +117,7 @@
       var c = el("div", "card");
       c.appendChild(el("h3", null, cl.club));
       c.appendChild(badge(cl.statut, cl.statut === "En course" ? "hot" : "ok"));
+      if (cl.niveau) c.appendChild(badge("📊 " + cl.niveau, ""));
       c.appendChild(field("Sport", cl.sport));
       c.appendChild(field("Ligue actuelle", cl.ligueActuelle));
       c.appendChild(field("Cible", cl.cible));
