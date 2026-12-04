@@ -448,4 +448,133 @@
 
   renderCand();
   renderBackupLine();
+
+  // ---------- Module 6 : to do (localStorage) ----------
+  var TD_KEY = "radar-todo-v1";
+  var ROUTINE = [
+    "Lire l'issue de rappel GitHub et traiter la checklist",
+    "Cliquer les 6 recherches LinkedIn pré-enregistrées, postuler à 2-3 offres",
+    "Relancer les candidatures en retard (onglet Candidatures)",
+    "Vérifier les classements ASCR D3, D4 et D2 F (lien FFF dans l'issue)",
+    "Sauvegarder le fichier candidatures (bouton 💾)",
+    "Lire les pages Carrières de 3 organisateurs ou agences"
+  ];
+
+  function loadTodo() {
+    try { return JSON.parse(localStorage.getItem(TD_KEY)) || []; } catch (e) { return []; }
+  }
+  function saveTodo() {
+    try { localStorage.setItem(TD_KEY, JSON.stringify(todo)); } catch (e) { /* stockage indisponible */ }
+  }
+
+  var todo = loadTodo();
+  var tdList = document.getElementById("td-list");
+  var tdCount = document.getElementById("td-count");
+  var tdFilter = document.getElementById("td-filter");
+
+  function echeancePassee(td) {
+    if (!td.due || td.done) return false;
+    var t = new Date(); t.setHours(0, 0, 0, 0);
+    return new Date(td.due + "T00:00:00") < t;
+  }
+
+  function renderTodo() {
+    var f = tdFilter.value;
+    tdList.innerHTML = "";
+    var shown = 0;
+    var reste = 0;
+    var vue = todo.filter(function (td) {
+      if (f === "todo") return !td.done;
+      if (f === "done") return td.done;
+      if (f) return td.cat === f;
+      return true;
+    });
+    vue.sort(function (a, b) {
+      if (a.done !== b.done) return a.done ? 1 : -1;
+      if (echeancePassee(a) !== echeancePassee(b)) return echeancePassee(a) ? -1 : 1;
+      if (a.due && b.due && a.due !== b.due) return a.due < b.due ? -1 : 1;
+      return 0;
+    });
+    vue.forEach(function (td, i) {
+      if (!td.done) reste++;
+      shown++;
+      var c = el("div", "card" + (td.done ? " todo-done" : ""));
+      var head = el("div", "todo-head");
+      var box = document.createElement("input");
+      box.type = "checkbox";
+      box.checked = !!td.done;
+      box.addEventListener("change", function () {
+        td.done = box.checked;
+        saveTodo();
+        renderTodo();
+      });
+      head.appendChild(box);
+      head.appendChild(el("span", "todo-text", td.text));
+      c.appendChild(head);
+      var b = el("div", "badges");
+      b.appendChild(badge(td.cat, ""));
+      if (td.due) b.appendChild(badge((echeancePassee(td) ? "⚠️ " : "🗓️ ") + td.due, echeancePassee(td) ? "hot" : ""));
+      c.appendChild(b);
+      var actions = el("div", "candid-actions");
+      var del = el("button", "secondary", "Supprimer");
+      del.addEventListener("click", function () {
+        todo.splice(todo.indexOf(td), 1);
+        saveTodo();
+        renderTodo();
+      });
+      actions.appendChild(del);
+      c.appendChild(actions);
+      tdList.appendChild(c);
+    });
+    tdCount.textContent = shown + " tâche(s) affichée(s) — " + reste + " à faire";
+  }
+
+  document.getElementById("td-add").addEventListener("click", function () {
+    var txt = document.getElementById("td-text").value.trim();
+    if (!txt) return;
+    todo.push({
+      text: txt,
+      cat: document.getElementById("td-cat").value,
+      due: document.getElementById("td-due").value,
+      done: false
+    });
+    saveTodo();
+    document.getElementById("td-text").value = "";
+    document.getElementById("td-due").value = "";
+    renderTodo();
+  });
+
+  document.getElementById("td-routine").addEventListener("click", function () {
+    var added = 0;
+    ROUTINE.forEach(function (txt) {
+      var present = todo.some(function (td) { return td.text === txt; });
+      if (!present) {
+        todo.push({ text: txt, cat: "Hebdo", due: "", done: false });
+        added++;
+      }
+    });
+    if (!added) return;
+    saveTodo();
+    renderTodo();
+  });
+
+  document.getElementById("td-clear-done").addEventListener("click", function () {
+    var rest = todo.filter(function (td) { return !td.done; });
+    if (rest.length === todo.length) return;
+    todo = rest;
+    saveTodo();
+    renderTodo();
+  });
+
+  document.getElementById("td-clear").addEventListener("click", function () {
+    if (!todo.length) return;
+    if (confirm("Vider toute la liste ?")) {
+      todo = [];
+      saveTodo();
+      renderTodo();
+    }
+  });
+
+  tdFilter.addEventListener("change", renderTodo);
+  renderTodo();
 })();

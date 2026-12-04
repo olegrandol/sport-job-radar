@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Radar Emploi Sport &amp; Événementiel</title>
-  <link rel="stylesheet" href="styles.css?v=10" />
+  <link rel="stylesheet" href="styles.css?v=11" />
 </head>
 <body>
   <header>
@@ -18,6 +18,7 @@
     <button data-target="panel-clubs">🚀 Clubs en montée (régionale, nationale, pro)</button>
     <button data-target="panel-linkedin">🔍 Générateur LinkedIn</button>
     <button data-target="panel-candid">🗂️ Candidatures</button>
+    <button data-target="panel-todo">✅ To Do</button>
     <button data-target="panel-ascr">⚽ ASCR</button>
   </div>
 
@@ -168,6 +169,57 @@
     </div>
   </section>
 
+  <section id="panel-todo" class="panel">
+    <div class="builder">
+      <h4>➕ Nouvelle tâche (enregistrée dans ce navigateur)</h4>
+      <div class="candid-form">
+        <label class="candid-full">Tâche
+          <input type="text" id="td-text" placeholder="ex : Préparer le message LinkedIn pour le Stade Briochin" />
+        </label>
+        <label>Catégorie
+          <select id="td-cat">
+            <option>Hebdo</option>
+            <option>Événements</option>
+            <option>Clubs</option>
+            <option>LinkedIn</option>
+            <option>ASCR</option>
+            <option>Autre</option>
+          </select>
+        </label>
+        <label>Échéance (optionnel)
+          <input type="date" id="td-due" />
+        </label>
+      </div>
+      <div class="query-actions">
+        <button id="td-add">Ajouter</button>
+        <button id="td-routine" class="secondary">🗓️ Charger la routine hebdo</button>
+        <button id="td-clear-done" class="secondary">Effacer les tâches faites</button>
+        <button id="td-clear" class="secondary">Vider</button>
+      </div>
+    </div>
+    <div class="controls">
+      <select id="td-filter">
+        <option value="">Tout</option>
+        <option value="todo">À faire</option>
+        <option value="done">Faites</option>
+        <option value="Hebdo">Hebdo</option>
+        <option value="Événements">Événements</option>
+        <option value="Clubs">Clubs</option>
+        <option value="LinkedIn">LinkedIn</option>
+        <option value="ASCR">ASCR</option>
+        <option value="Autre">Autre</option>
+      </select>
+      <span class="count" id="td-count"></span>
+    </div>
+    <div class="cards" id="td-list"></div>
+    <div class="note">
+      💡 <strong>La routine hebdo</strong> reprend le plan d'action du guide : issue GitHub du lundi,
+      recherches LinkedIn pré-enregistrées, relances, classements ASCR, sauvegarde des candidatures.
+      Rechargez-la chaque lundi : les tâches déjà présentes ne sont pas dupliquées, et les tâches
+      faites passent en bas de liste barrées.
+    </div>
+  </section>
+
   <section id="panel-ascr" class="panel">
     <div class="ascr-layout">
       <div class="ascr-col">
@@ -203,6 +255,6 @@
   <script src="data/clubs.js"></script>
   <script src="data/linkedin.js"></script>
   <script src="data/ascr.js"></script>
-  <script src="app.js?v=10"></script>
+  <script src="app.js?v=11"></script>
 </body>
 </html>
