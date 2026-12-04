@@ -21,13 +21,25 @@
   <section id="panel-events" class="panel active">
     <div class="controls">
       <input type="text" id="ev-search" placeholder="Filtrer par nom, sport, lieu, type..." />
+      <select id="ev-zone">
+        <option value="Bretagne">📍 Bretagne (priorité)</option>
+        <option value="">Toutes les zones</option>
+        <option value="Rennes">Rennes & métropole</option>
+        <option value="Ille-et-Vilaine">Ille-et-Vilaine (35)</option>
+        <option value="Bretagne">Bretagne (hors 35)</option>
+        <option value="France">France (hors Bretagne)</option>
+        <option value="International">International</option>
+      </select>
       <span class="count" id="ev-count"></span>
     </div>
     <div class="cards" id="ev-list"></div>
     <div class="note">
-      💡 Les comités d'organisation recrutent 12 à 24 mois <strong>avant</strong> l'événement.
-      Priorisez les événements dont la fenêtre de recrutement est <strong>ouverte maintenant</strong>.
-      Données indicatives : vérifiez toujours sur le site officiel de l'organisateur.
+      💡 <strong>Priorité Bretagne / Rennes</strong> : les petits événements locaux (Tout Rennes Court,
+      Marathon Vert, foulées de communes, championnats départementaux) sont le meilleur terrain pour
+      acquérir une première expérience événementielle concrète et se faire connaître des organisateurs,
+      avant de viser les grands événements nationaux et internationaux. Les comités d'organisation des
+      grands événements recrutent 12 à 24 mois <strong>avant</strong>. Données indicatives : vérifiez
+      toujours sur le site officiel de l'organisateur.
     </div>
   </section>
 

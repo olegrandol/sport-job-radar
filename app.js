@@ -36,20 +36,38 @@
 
   // ---------- Module 1 : événements ----------
   var evSearch = document.getElementById("ev-search");
+  var evZone = document.getElementById("ev-zone");
   var evList = document.getElementById("ev-list");
   var evCount = document.getElementById("ev-count");
 
+  var ZONE_ORDER = { "Rennes": 0, "Ille-et-Vilaine": 1, "Bretagne": 2, "France": 3, "International": 4 };
+  events.sort(function (a, b) { return (ZONE_ORDER[a.zone] || 9) - (ZONE_ORDER[b.zone] || 9); });
+
+  function zoneMatches(ev, f) {
+    if (!f) return true;
+    if (f === "Bretagne") {
+      return ev.zone === "Rennes" || ev.zone === "Ille-et-Vilaine" || ev.zone === "Bretagne";
+    }
+    return ev.zone === f;
+  }
+
   function renderEvents() {
     var q = (evSearch.value || "").toLowerCase();
+    var f = evZone.value;
     evList.innerHTML = "";
     var shown = 0;
     events.forEach(function (ev) {
-      var hay = (ev.nom + " " + ev.sport + " " + ev.lieu + " " + ev.type).toLowerCase();
+      var hay = (ev.nom + " " + ev.sport + " " + ev.lieu + " " + ev.type + " " + ev.zone + " " + (ev.portee || "")).toLowerCase();
       if (q && hay.indexOf(q) === -1) return;
+      if (!zoneMatches(ev, f)) return;
       shown++;
       var c = el("div", "card");
       c.appendChild(el("h3", null, ev.nom));
-      c.appendChild(badge(ev.type, ev.type.indexOf("International") === 0 ? "hot" : "ok"));
+      var badges = el("div", "badges");
+      badges.appendChild(badge(ev.type, ev.type.indexOf("International") === 0 ? "hot" : "ok"));
+      if (ev.zone) badges.appendChild(badge("📍 " + ev.zone, ""));
+      if (ev.portee) badges.appendChild(badge(ev.portee, ""));
+      c.appendChild(badges);
       c.appendChild(field("Sport", ev.sport));
       c.appendChild(field("Date", ev.date));
       c.appendChild(field("Lieu", ev.lieu));
@@ -65,6 +83,7 @@
     evCount.textContent = shown + " événement(s) affiché(s)";
   }
   evSearch.addEventListener("input", renderEvents);
+  evZone.addEventListener("change", renderEvents);
   renderEvents();
 
   // ---------- Module 2 : clubs ----------

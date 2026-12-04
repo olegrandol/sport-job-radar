@@ -70,6 +70,7 @@ header p { color: var(--muted); font-size: 0.95rem; margin-bottom: 20px; }
   flex-direction: column;
   gap: 8px;
 }
+.badges { display: flex; flex-wrap: wrap; gap: 6px; }
 .card h3 { font-size: 1.05rem; }
 .badge {
   display: inline-block;
