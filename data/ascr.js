@@ -18,19 +18,19 @@ window.ASCR = {
     lienEquipes: "https://epreuves.fff.fr/competition/club/500029-a-s-cheminots-rennais/equipes.html",
     equipes: [
       {
-        equipe: "Seniors 1 (équipe A)",
+        equipe: "Équipe A",
         championnat: "District 1 — Groupe C",
         rang: "3e",
         resume: "16 pts en 8 j. (5V-1N-2D, 19 bp / 10 bc). Leader : AS VITRÉ (C) (20 pts), écart : 4 pts. Meilleur buteur du club : Marius LE VAILLANT (5 buts, 3e du groupe) ; 3 joueur(s) du club dans le top 10.",
         lien: "https://live.newsouest.fr/sports/foot-district-35-bis/35-division-1-groupe-c-"
       },
       {
-        equipe: "Seniors 2 (équipe B)",
+        equipe: "Équipe B",
         championnat: "District 3 — Groupe D",
         lien: "https://epreuves.fff.fr/competition/engagement/438465-district-3/phase/1/1/accueil"
       },
       {
-        equipe: "Seniors 3",
+        equipe: "Équipe C",
         championnat: "District 4 — Groupe I",
         lien: "https://epreuves.fff.fr/competition/club/500029-a-s-cheminots-rennais/equipes.html"
       },
