@@ -2,7 +2,7 @@
 
 **Ton outil de recherche d'emploi dans le sport :** https://olegrandol.github.io/sport-job-radar/
 
-Ce document explique comment utiliser les 5 modules de l'application et, surtout, **comment transformer ces informations en entretiens**.
+Ce document explique comment utiliser les 6 modules de l'application et, surtout, **comment transformer ces informations en entretiens**.
 
 ---
 
@@ -97,11 +97,29 @@ Le petit onglet dédié à ton club (ASCR, stade Jean Coquelin, 18 équipes, foo
 
 ---
 
+## 6. ✅ Onglet « To Do »
+
+### Ce que c'est
+Ta liste de tâches, enregistrée dans ton navigateur : texte, catégorie (Hebdo, Événements, Clubs, LinkedIn, ASCR, Autre) et échéance optionnelle. Les tâches dont l'échéance est passée passent en rouge, les tâches faites passent en bas de liste barrées.
+
+### La routine hebdo
+Le bouton **🗓️ Charger la routine hebdo** insère d'un coup le plan d'action de la semaine :
+- Lire l'issue de rappel GitHub et traiter la checklist
+- Cliquer les 6 recherches LinkedIn pré-enregistrées, postuler à 2-3 offres
+- Relancer les candidatures en retard (onglet Candidatures)
+- Vérifier les classements ASCR D3, D4 et D2 F
+- Sauvegarder le fichier candidatures
+- Lire les pages Carrières de 3 organisateurs ou agences
+
+Les tâches déjà présentes ne sont pas dupliquées : recharge-la chaque lundi, complète-la avec tes propres tâches, et coche au fil de la semaine.
+
+---
+
 ## 📅 Ton plan d'action hebdomadaire
 
 | Jour | Action | Temps |
 |------|--------|-------|
-| Lundi | Lire l'issue de rappel GitHub (créée automatiquement à 8h), traiter la checklist | 15 min |
+| Lundi | Onglet To Do : charger la routine hebdo et la dérouler (issue GitHub, recherches LinkedIn, relances) | 15 min |
 | Lundi | Cliquer les 6 recherches pré-enregistrées, postuler à 2-3 offres | 45 min |
 | Mardi → Vendredi | 10 invitations LinkedIn/jour avec message personnalisé | 20 min/jour |
 | Mercredi | Relancer les candidatures signalées en rouge dans l'onglet Candidatures | 20 min |
