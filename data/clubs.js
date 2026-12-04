@@ -1,7 +1,7 @@
-// Veille des clubs susceptibles de monter en pro / semi-pro + employeurs institutionnels bretons.
-// Surveillance renforcée : Rennes Métropole (⭐ en tête).
+// Veille des employeurs sportifs : Rennes Métropole (⭐), clubs montant en pro, institutionnel,
+// et palier amateur structuré (régional/national : premiers budgets com, multi-employeurs assumé).
 // IMPORTANT : les montées sont décidées EN FIN DE SAISON (avril-juin). Fenêtre de candidature : mars -> juillet.
-// ⚠️ Vérifier les classements fin de saison sur les sites des ligues (LNB, LNR, FFHB, etc.).
+// ⚠️ Vérifier les classements fin de saison sur les sites des ligues.
 window.CLUBS_DATA = [
   {
     "club": "⭐ Rennes Métropole & Ville de Rennes - Direction des sports et événementiel",
@@ -211,5 +211,38 @@ window.CLUBS_DATA = [
     "statut": "Postes ponctuels + permanents",
     "zone": "Bretagne",
     "periodeCle": "Appels à projets automne-hiver, recrutements janvier-avril"
+  },
+  {
+    "club": "Clubs de football N3 / Régionale 1 d'Ille-et-Vilaine (Vitré, Cesson, ASPTT Rennes, etc.)",
+    "sport": "Amateur structuré - Football",
+    "ligueActuelle": "National 3 / Régionale 1",
+    "cible": "Professionnalisation progressive (N2, National)",
+    "contexte": "Ces clubs ont un budget partenaires/événementiel réel (maillots, sponsoring local, tournois, école de sport) mais pas toujours de service com dédié : poste souvent mi-temps, à cumuler avec un 2e employeur (collectivité, agence, autre club).",
+    "ouPostuler": "Sites et pages Facebook/LinkedIn des clubs + terrains (rencontrer les dirigeants le dimanche)",
+    "statut": "Multi-employeurs fréquent",
+    "zone": "Ille-et-Vilaine",
+    "periodeCle": "Assemblées générales et budgets juin-septembre : candidater mai-août"
+  },
+  {
+    "club": "Clubs de rugby Fédérale 2 / 3 bretons",
+    "sport": "Amateur structuré - Rugby",
+    "ligueActuelle": "Fédérale 2 / Fédérale 3",
+    "cible": "Nationale (amateur elite) puis Pro D2",
+    "contexte": "Le rugby amateur breton est solide et bien doté en sponsors locaux. Les clubs de tête ont des besoins réels : partenariats, événements corporate, école de rugby, billetterie des grandes affiches.",
+    "ouPostuler": "Sites des clubs / Ligue régionale Bretagne de rugby / LinkedIn",
+    "statut": "Multi-employeurs fréquent",
+    "zone": "Bretagne",
+    "periodeCle": "Budgets votés en juin-juillet : candidater mai-août"
+  },
+  {
+    "club": "Clubs bretons basket / hand / volley de Pré-Nationale à N2",
+    "sport": "Amateur structuré - Sports collectifs",
+    "ligueActuelle": "Pré-Nationale / National 3 / National 2",
+    "cible": "NM1 / N1 / Élite",
+    "contexte": "Palier où les clubs commencent à payer un com/billetterie (souvent mi-temps) : c'est le meilleur endroit pour décrocher une première vraie référence professionnelle, en cumulant 2-3 employeurs (club + comité + collectivité).",
+    "ouPostuler": "Sites des clubs / comités départementaux / LinkedIn",
+    "statut": "Multi-employeurs fréquent",
+    "zone": "Bretagne",
+    "periodeCle": "Montées décidées fin de saison : candidater avril-août"
   }
 ];
