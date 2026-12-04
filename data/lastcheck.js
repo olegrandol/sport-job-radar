@@ -1,1 +1,1 @@
-window.LASTCHECK = "2026-12-04";
+window.LASTCHECK = "04/12/2026";
