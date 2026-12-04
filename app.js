@@ -259,4 +259,108 @@
     drawBtn.addEventListener("click", drawIdee);
     drawIdee();
   }
+
+  // ---------- Module 5 : candidatures (localStorage) ----------
+  var CD_KEY = "radar-candidatures-v1";
+  var STATUTS = ["Envoyée", "Relancée", "Entretien", "Refusée"];
+
+  function loadCand() {
+    try { return JSON.parse(localStorage.getItem(CD_KEY)) || []; } catch (e) { return []; }
+  }
+  function saveCand() {
+    try { localStorage.setItem(CD_KEY, JSON.stringify(cand)); } catch (e) { /* stockage indisponible */ }
+  }
+
+  var cand = loadCand();
+  var cdList = document.getElementById("cd-list");
+  var cdCount = document.getElementById("cd-count");
+  var cdFilter = document.getElementById("cd-filter");
+
+  function relancePassee(cd) {
+    if (!cd.relance) return false;
+    var t = new Date(); t.setHours(0, 0, 0, 0);
+    var r = new Date(cd.relance + "T00:00:00");
+    return r < t && cd.statut !== "Entretien" && cd.statut !== "Refusée";
+  }
+
+  function renderCand() {
+    var f = cdFilter.value;
+    cdList.innerHTML = "";
+    var shown = 0;
+    var overdue = 0;
+    cand.forEach(function (cd, idx) {
+      if (f && cd.statut !== f) return;
+      shown++;
+      if (relancePassee(cd)) overdue++;
+      var c = el("div", "card");
+      c.appendChild(el("h3", null, cd.poste || cd.employeur));
+      var b = el("div", "badges");
+      b.appendChild(badge(cd.type, ""));
+      b.appendChild(badge((relancePassee(cd) ? "⚠️ " : "") + cd.statut, relancePassee(cd) ? "hot" : "ok"));
+      c.appendChild(b);
+      if (cd.poste && cd.employeur) c.appendChild(field("Employeur", cd.employeur));
+      c.appendChild(field("Envoyée le", cd.date || "—"));
+      if (cd.relance) c.appendChild(field("Relance prévue", cd.relance + (relancePassee(cd) ? " (à faire)" : "")));
+      var actions = el("div", "candid-actions");
+      var sel = document.createElement("select");
+      STATUTS.forEach(function (s) {
+        var o = el("option", null, s);
+        o.value = s;
+        sel.appendChild(o);
+      });
+      sel.value = cd.statut;
+      sel.addEventListener("change", function () {
+        cd.statut = sel.value;
+        saveCand();
+        renderCand();
+      });
+      actions.appendChild(sel);
+      var del = el("button", "secondary", "Supprimer");
+      del.addEventListener("click", function () {
+        cand.splice(idx, 1);
+        saveCand();
+        renderCand();
+      });
+      actions.appendChild(del);
+      c.appendChild(actions);
+      cdList.appendChild(c);
+    });
+    cdCount.textContent = shown + " candidature(s) affichée(s) — total : " + cand.length +
+      (overdue ? " — ⚠️ " + overdue + " relance(s) en retard" : "");
+  }
+
+  var dateEl = document.getElementById("cd-date");
+  if (dateEl && !dateEl.value) {
+    var today = new Date();
+    dateEl.value = today.getFullYear() + "-" + String(today.getMonth() + 1).padStart(2, "0") + "-" + String(today.getDate()).padStart(2, "0");
+  }
+
+  document.getElementById("cd-add").addEventListener("click", function () {
+    var emp = document.getElementById("cd-employeur").value.trim();
+    var poste = document.getElementById("cd-poste").value.trim();
+    if (!emp && !poste) return;
+    cand.push({
+      employeur: emp,
+      poste: poste,
+      type: document.getElementById("cd-type").value,
+      date: dateEl ? dateEl.value : "",
+      relance: document.getElementById("cd-relance").value,
+      statut: "Envoyée"
+    });
+    saveCand();
+    ["cd-employeur", "cd-poste", "cd-relance"].forEach(function (id) { document.getElementById(id).value = ""; });
+    renderCand();
+  });
+
+  document.getElementById("cd-clear").addEventListener("click", function () {
+    if (!cand.length) return;
+    if (confirm("Vider tout le suivi des candidatures ?")) {
+      cand = [];
+      saveCand();
+      renderCand();
+    }
+  });
+
+  cdFilter.addEventListener("change", renderCand);
+  renderCand();
 })();

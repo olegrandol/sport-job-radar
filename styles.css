@@ -172,3 +172,60 @@ header p { color: var(--muted); font-size: 0.95rem; margin-bottom: 20px; }
   font-size: 0.88rem;
   max-width: 720px;
 }
+
+.searches { margin-top: 24px; }
+.searches h4 { margin-bottom: 10px; }
+.searches ul {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+  gap: 10px;
+}
+.searches a {
+  display: block;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 12px 14px;
+  color: var(--accent);
+  text-decoration: none;
+  font-size: 0.92rem;
+}
+.searches a:hover { border-color: var(--accent); }
+.searches span { display: block; color: var(--muted); font-size: 0.85rem; margin-top: 2px; }
+
+#panel-candid .builder { max-width: none; }
+.candid-form {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 12px;
+}
+.candid-form label { display: flex; flex-direction: column; gap: 5px; font-size: 0.9rem; color: var(--muted); }
+.candid-form .candid-full { grid-column: 1 / -1; }
+.candid-form input, .candid-form select {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  color: var(--text);
+  padding: 10px 12px;
+  border-radius: 8px;
+  font-size: 0.95rem;
+}
+.candid-actions { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+.candid-actions select {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  color: var(--text);
+  padding: 8px 10px;
+  border-radius: 8px;
+  font-size: 0.88rem;
+}
+.candid-actions button {
+  background: var(--border);
+  color: var(--text);
+  border: none;
+  padding: 8px 12px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 0.88rem;
+}
+.candid-actions button:hover { filter: brightness(1.2); }

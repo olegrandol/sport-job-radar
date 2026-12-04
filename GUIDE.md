@@ -2,72 +2,97 @@
 
 **Ton outil de recherche d'emploi dans le sport :** https://olegrandol.github.io/sport-job-radar/
 
-Ce document explique comment utiliser les 3 modules de l'application et, surtout, **comment transformer ces informations en entretiens**.
+Ce document explique comment utiliser les 5 modules de l'application et, surtout, **comment transformer ces informations en entretiens**.
+
+---
+
+## 📌 La logique d'ensemble
+
+- **Priorité Bretagne / Rennes** : l'onglet événements trie automatiquement par zone (Rennes & métropole, Ille-et-Vilaine, Bretagne, France, International).
+- **Le sport féminin et l'e-sport** sont des secteurs où les postes se créent : peu de profils com/événementiel formés, forte différenciation possible.
+- **Rennes Métropole est surveillée en priorité** : Direction des sports, recrutements toute l'année avec pics mars-avril et juin — suivre metropole.rennes.fr (rubrique emploi).
+- **Le multi-employeurs est assumé** : cumuler un club + une collectivité + un comité ou une agence est la norme au niveau amateur structuré, et souvent le meilleur équivalent temps plein au départ.
+- **Actualisation automatique** : chaque lundi à 8h (heure de Paris), une GitHub Action met à jour la date de vérification, recalcule le classement D1 de l'ASCR et crée une issue de rappel avec une checklist (onglet Issues du dépôt). Ce qui reste manuel : les classements D3/D4/D2 F de l'ASCR (le site FFF bloque les robots) et la veille événements/clubs.
 
 ---
 
 ## 1. 📅 Onglet « Événements 2026-2028 »
 
 ### Ce que c'est
-La base des grands événements sportifs des 3 prochaines années. Pour chaque événement, tu trouveras :
-- **Qui recrute en amont** : le comité d'organisation, les agences, les collectivités, les prestataires.
-- **La fenêtre de recrutement** : la période où ces structures forment leurs équipes.
+59 événements (internationaux, nationaux et locaux bretons). Pour chacun : qui recrute en amont (comité d'organisation, agences, collectivités, prestataires) et la fenêtre de recrutement.
 
 ### Le point clé à comprendre
 > Les équipes se constituent **12 à 24 mois AVANT** l'événement, pas pendant.
 
 Un événement de 2027 se prépare **maintenant**. Si tu attends l'année de l'événement pour postuler, c'est trop tard.
 
-### Comment l'utiliser
-1. Ouvre l'onglet et repère les événements dont la **fenêtre de recrutement est ouverte ou proche**.
-2. Pour chacun, clique sur le site officiel et cherche la page **« Carrières », « Recrutement » ou « Jobs »**.
-3. Postule aussi aux **prestataires et agences** listés (hospitalité, billetterie, logistique) : ils recrutent en continu et sont souvent plus accessibles qu'un comité d'organisation.
-4. Note tout dans un tableau de suivi : événement / employeur / date de candidature / relance.
+### Les petits événements locaux
+Le Marathon Vert, Tout Rennes Court et les compétitions départementales ne sont **pas un débouché Bac+5** : c'est un terrain de réseau court (1 ou 2 fois), pour te faire connaître des organisateurs bretons, qui se connaissent entre eux.
 
 ---
 
-## 2. 🚀 Onglet « Clubs en montée vers le pro »
+## 2. 🚀 Onglet « Clubs en montée (régionale, nationale, pro) »
 
 ### Ce que c'est
-La liste des clubs qui montent (ou visent la montée) vers le niveau pro ou semi-pro :
-- National 1 → Ligue 2 (football)
-- Fédérale 1 → Nationale → Pro D2 (rugby)
-- NM1 → Pro B (basket), Proligue → StarLigue (hand), Élite → Ligue A (volley)
+22 fiches couvrant **tous les niveaux**, chacune avec un badge de niveau :
+- **Pro** : RC Vannes (Top 14 en 2026-2027), Cesson Rennes MHB (StarLigue), USL Dunkerque...
+- **National** : Stade Briochin, US Concarneau, Union Rennes Basket 35 & UJAP Quimper (NM1), Hennebont-Lochrist & Cercle Paul Bert (N1 hand)...
+- **Régional / National amateur** : N3/R1 football, rugby fédéral, Pré-Nat à N2 basket-hand-volley
+- **Institutionnel** : Rennes Métropole ⭐ (en tête de liste), Région Bretagne, CROS/CDOS
 
-### Pourquoi c'est le meilleur moment pour postuler
-> Un club qui monte doit **créer ou doubler son service com/événementiel/billetterie** presque du jour au lendemain.
+### Ne pas partir du haut de l'échelle
+Les clubs régionaux/nationaux amateurs ont déjà un budget com/partenariats, sans service dédié : poste souvent à mi-temps, multi-employeurs possible. C'est la meilleure voie pour une première référence professionnelle à Rennes.
 
-Il a souvent **ni le temps ni le réseau** pour trouver le bon profil. Un candidat qui arrive à ce moment précis est très recherché — et le club est moins exposé à la concurrence des gros clubs.
+### La réforme rugby 2027-2028
+À partir de 2027-2028, Fédérale 2 devient **Nationale 3** (96 clubs) et Fédérale 3 devient **Promotion Nationale** (160 clubs). La saison 2026-2027 est une saison de brassage : des restructurations = des postes com à saisir chez les clubs bretons.
 
-### Comment l'utiliser
-1. Filtre par sport.
-2. Priorise les clubs **« En course »** : poste au classement de leur ligue chaque lundi (5 minutes).
-3. Va sur le **site du club** (page contact / recrutement) et sur leur **page LinkedIn** : identifie le dirigeant ou le responsable com.
-4. Envoie une candidature courte, adaptée à la montée : « Je sais monter une billetterie / une com' de club qui passe pro ».
-5. **Mets à jour `data/clubs.js`** chaque semaine si possible : les classements bougent, les opportunités aussi.
+### Le timing
+> Les montées se décident **en fin de saison (avril-juin)**. La fenêtre de candidature utile : **mars → juillet**, prise de poste à la reprise. Les collectivités et comités recrutent, eux, toute l'année.
 
 ---
 
-## 3. 🔍 Onglet « Générateur de requêtes LinkedIn »
+## 3. 🔍 Onglet « Générateur LinkedIn »
 
 ### Ce que c'est
-Un outil qui construit **automatiquement** des requêtes de recherche LinkedIn très ciblées, à partir de 4 critères :
-- Type de recherche (profils du métier / recruteurs / employeurs cibles / dirigeants de clubs)
-- Métier visé
-- Sport
-- Ville ou région
+Des requêtes de recherche ciblées construites automatiquement (type de recherche, métier, sport, ville) — et en dessous, **6 recherches pré-enregistrées à cliquer chaque lundi** : Jobs « communication sport Bretagne », « événementiel sportif Rennes », « management du sport France », « billetterie », « sport féminin communication », et la liste des chargés de com de clubs bretons.
 
-Clique sur **« Copier la requête »** puis **« Ouvrir dans LinkedIn »** : la recherche se lance directement.
-
-### La méthode de prospection (importante)
+### La méthode (importante)
 > ⚠️ **Jamais de bot, jamais de scraping LinkedIn.** C'est interdit par leurs CGU et ça peut faire bloquer ton compte.
 
 La bonne méthode, manuelle et légale :
-- **10 invitations par jour maximum**, avec un message court et personnalisé (2-3 phrases).
-  - Exemple : *« Bonjour [Prénom], je suivis la montée du [club] vers la Ligue 2 — félicitations. Je prépare ma reconversion vers le management événementiel sportif et j'aimerais échanger 10 minutes sur votre parcours. »*
-- **Active les alertes LinkedIn Jobs** sur : « événementiel sport », « chargé de communication club », « billetterie », « partenariats sport ».
-- Consulte aussi les **pages Carrières** des organisateurs (ASO, FFT, LNR, stades, agences).
-- **Bénévole sur un événement** (test events, tournois locaux, courses, tournois de foot régionaux) : c'est la voie d'entrée la plus rapide dans le secteur, et ça fait une vraie ligne sur le CV.
+- **10 invitations par jour maximum**, message court personnalisé (2-3 phrases).
+- **Alertes LinkedIn Jobs** sur : événementiel sport, chargé de communication club, billetterie, partenariats sport.
+- Pages **Carrières** des organisateurs (ASO, FFT, LNR, stades, agences).
+- **Bénévolat sur un événement** : la voie d'entrée la plus rapide, et une vraie ligne sur le CV.
+
+---
+
+## 4. 🗂️ Onglet « Candidatures »
+
+### Ce que c'est
+Ton tableau de suivi, enregistré **dans ton navigateur** (aucune donnée ne sort de ton ordinateur) :
+- Employeur, poste/objet, type (événement, club, collectivité, comité, agence, LinkedIn)
+- Date d'envoi et **date de relance prévue**
+- Statut changeable en un clic : Envoyée → Relancée → Entretien / Refusée
+
+### Le réflexe
+> Chaque candidature envoyée = une fiche, avec une **relance à +2 semaines**. Quand la date arrive, la fiche passe en rouge : relancer.
+
+La relance vaut souvent mieux que la candidature elle-même. Relance deux fois maximum, ensuite passe à autre chose.
+
+---
+
+## 5. ⚽ Le coin ASCR
+
+### Ce que c'est
+Le petit onglet dédié à ton club (ASCR, stade Jean Coquelin, 18 équipes, football + futsal + football gaélique) : fiche du club, **classements des 4 équipes seniors** (D1, D3, D4, D2 F) avec liens résultats, liens vers les résultats de toutes les équipes, « le saviez-vous ? » et une **idée du jour** tirée au sort.
+
+### Tu gères déjà les réseaux du club : capitalise dessus
+- Les live stories des matchs seniors (A systématique, B et D2 F parfois) sont **déjà de la communication de match professionnelle** — le même travail qu'en National ou en féminin. Écris-le tel quel dans ton CV.
+- Sauvegarde les stories en **Highlights Instagram** par journée : archive consultable = archive professionnelle.
+- Tiens un **bilan de fin de saison chiffré** (abonnés gagnés, vues, matchs couverts) : c'est ce qu'un recruteur demande — des chiffres, pas des intentions.
+- Couvre l'équipe féminine (D2 F) de façon **systématique** : le sport féminin est le secteur où les postes se créent, c'est un vrai signal.
+- Va plus loin : page LinkedIn du club (quasi aucun club de district n'y est), partenariats commerces autour du stade, récap hebdo en carrousel, sections futsal et gaélique = 3 publics de plus.
 
 ---
 
@@ -75,28 +100,29 @@ La bonne méthode, manuelle et légale :
 
 | Jour | Action | Temps |
 |------|--------|-------|
-| Lundi | Vérifier les classements des ligues, mettre à jour la liste des clubs | 15 min |
-| Lundi | Postuler à 2-3 offres (événements ou clubs) | 45 min |
+| Lundi | Lire l'issue de rappel GitHub (créée automatiquement à 8h), traiter la checklist | 15 min |
+| Lundi | Cliquer les 6 recherches pré-enregistrées, postuler à 2-3 offres | 45 min |
 | Mardi → Vendredi | 10 invitations LinkedIn/jour avec message personnalisé | 20 min/jour |
-| Mercredi | Relancer les candidatures de la semaine passée | 20 min |
+| Mercredi | Relancer les candidatures signalées en rouge dans l'onglet Candidatures | 20 min |
 | Vendredi | Lire les pages Carrières de 3 organisateurs/agences | 30 min |
 
 ---
 
 ## 💡 3 conseils pour te démarquer
 
-1. **Sois spécifique** : mentionne toujours un événement ou un club précis dans ta candidature. Une candidature générique ne marche jamais dans ce secteur.
-2. **Montre, ne raconte pas** : si tu n'as pas encore d'expérience pro, crée-en une — un bilan d'un tournoi local que tu as aidé à organiser, une page réseaux sociaux de club que tu as gérée.
-3. **Le réseau avant l'offre** : dans le sport, la majorité des postes se pourvoient par réseau avant d'être publiés. D'où l'importance des 10 invitations/jour.
+1. **Sois spécifique** : mentionne toujours un événement ou un club précis. Une candidature générique ne marche pas dans ce secteur.
+2. **Montre, ne raconte pas** : tes stories Instagram de matchs SONT ton portfolio. Chiffre-les et montre-les.
+3. **Le réseau avant l'offre** : dans le sport, la majorité des postes se pourvoient par réseau avant d'être publiés. D'où les 10 invitations/jour.
 
 ---
 
 ## 🔗 Liens utiles
 
 - **L'application :** https://olegrandol.github.io/sport-job-radar/
-- **Le code (pour mettre à jour les données) :** https://github.com/olegrandol/sport-job-radar
-- **Mettre à jour les clubs :** fichier `data/clubs.js` sur GitHub (bouton crayon ✏️, puis « Commit changes »)
+- **Le dépôt GitHub (données, issue de rappel hebdo) :** https://github.com/olegrandol/sport-job-radar
+- **Résultats ASCR (toutes équipes) :** https://epreuves.fff.fr/competition/club/500029-a-s-cheminots-rennais/equipes.html
+- **Emploi Rennes Métropole :** https://metropole.rennes.fr
 
 ---
 
-*Bon courage — la clé, c'est la régularité : un peu chaque semaine vaut mieux que beaucoup une fois par mois.* 💪
+*La clé, c'est la régularité : un peu chaque semaine vaut mieux que beaucoup une fois par mois.*

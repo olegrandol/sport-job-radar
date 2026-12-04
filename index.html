@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Radar Emploi Sport &amp; Événementiel</title>
-  <link rel="stylesheet" href="styles.css?v=7" />
+  <link rel="stylesheet" href="styles.css?v=8" />
 </head>
 <body>
   <header>
@@ -17,6 +17,7 @@
     <button class="active" data-target="panel-events">📅 Événements 2026-2028</button>
     <button data-target="panel-clubs">🚀 Clubs en montée (régionale, nationale, pro)</button>
     <button data-target="panel-linkedin">🔍 Générateur LinkedIn</button>
+    <button data-target="panel-candid">🗂️ Candidatures</button>
     <button data-target="panel-ascr">⚽ ASCR</button>
   </div>
 
@@ -96,6 +97,67 @@
         <li>Faites du bénévolat sur un événement (test events, tournois locaux) : c'est la voie d'entrée la plus rapide dans le secteur.</li>
       </ul>
     </div>
+    <div class="searches">
+      <h4>🔗 Recherches pré-enregistrées (à cliquer chaque lundi)</h4>
+      <ul>
+        <li><a href="https://www.linkedin.com/jobs/search/?keywords=communication%20sport&amp;location=Bretagne%2C%20France" target="_blank" rel="noopener">Jobs — Communication sport, Bretagne<span>Offres en région : clubs, comités, collectivités</span></a></li>
+        <li><a href="https://www.linkedin.com/jobs/search/?keywords=%C3%A9v%C3%A9nementiel%20sportif&amp;location=Rennes%2C%20France" target="_blank" rel="noopener">Jobs — Événementiel sportif, Rennes<span>Rennes métropole en priorité</span></a></li>
+        <li><a href="https://www.linkedin.com/jobs/search/?keywords=management%20du%20sport&amp;location=France" target="_blank" rel="noopener">Jobs — Management du sport, France<span>Le réseau large, hors Bretagne</span></a></li>
+        <li><a href="https://www.linkedin.com/jobs/search/?keywords=billetterie%20sport&amp;location=France" target="_blank" rel="noopener">Jobs — Billetterie, France<span>Porte d'entrée classique des clubs et stades</span></a></li>
+        <li><a href="https://www.linkedin.com/jobs/search/?keywords=sport%20f%C3%A9minin%20communication&amp;location=France" target="_blank" rel="noopener">Jobs — Sport féminin, communication<span>Le secteur où les postes se créent</span></a></li>
+        <li><a href="https://www.linkedin.com/search/results/people/?keywords=charg%C3%A9%20de%20communication%20club%20sportif%20Bretagne" target="_blank" rel="noopener">Profils — Chargés de com de clubs, Bretagne<span>À qui envoyer les 10 invitations du jour</span></a></li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="panel-candid" class="panel">
+    <div class="builder">
+      <h4>➕ Nouvelle candidature (enregistrée dans ce navigateur)</h4>
+      <div class="candid-form">
+        <label class="candid-full">Employeur (club, comité, collectivité, agence...)
+          <input type="text" id="cd-employeur" placeholder="ex : Comité du Marathon Vert de Rennes" />
+        </label>
+        <label>Poste / objet
+          <input type="text" id="cd-poste" placeholder="ex : Bénévolat événementiel, stage com..." />
+        </label>
+        <label>Type
+          <select id="cd-type">
+            <option>Événement</option>
+            <option>Club</option>
+            <option>Collectivité</option>
+            <option>Comité</option>
+            <option>Agence</option>
+            <option>LinkedIn</option>
+          </select>
+        </label>
+        <label>Date d'envoi
+          <input type="date" id="cd-date" />
+        </label>
+        <label>Relance prévue
+          <input type="date" id="cd-relance" />
+        </label>
+      </div>
+      <div class="query-actions">
+        <button id="cd-add">Ajouter</button>
+        <button id="cd-clear" class="secondary">Vider le suivi</button>
+      </div>
+    </div>
+    <div class="controls">
+      <select id="cd-filter">
+        <option value="">Tous les statuts</option>
+        <option>Envoyée</option>
+        <option>Relancée</option>
+        <option>Entretien</option>
+        <option>Refusée</option>
+      </select>
+      <span class="count" id="cd-count"></span>
+    </div>
+    <div class="cards" id="cd-list"></div>
+    <div class="note">
+      💡 <strong>Le suivi reste dans ce navigateur</strong> (aucune donnée envoyée ailleurs). Le réflexe :
+      chaque candidature envoyée = une fiche ici, avec une date de relance à +2 semaines. Quand la date
+      arrive, la fiche passe en rouge : relancer. La relance vaut souvent mieux que la candidature elle-même.
+    </div>
   </section>
 
   <section id="panel-ascr" class="panel">
@@ -133,6 +195,6 @@
   <script src="data/clubs.js"></script>
   <script src="data/linkedin.js"></script>
   <script src="data/ascr.js"></script>
-  <script src="app.js?v=7"></script>
+  <script src="app.js?v=8"></script>
 </body>
 </html>
