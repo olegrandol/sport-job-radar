@@ -88,6 +88,15 @@ header p { color: var(--muted); font-size: 0.95rem; margin-bottom: 20px; }
 .field strong { color: var(--text); font-weight: 600; }
 .card a { color: var(--accent); text-decoration: none; font-size: 0.9rem; }
 .card a:hover { text-decoration: underline; }
+.ascr-layout {
+  display: grid;
+  grid-template-columns: 5fr 7fr;
+  gap: 14px;
+  align-items: start;
+}
+.ascr-col { display: flex; flex-direction: column; gap: 14px; }
+.ascr-col .builder { max-width: none; }
+@media (max-width: 900px) { .ascr-layout { grid-template-columns: 1fr; } }
 .ascr-links { display: flex; gap: 16px; flex-wrap: wrap; margin-top: 4px; }
 .ascr-cl {
   padding: 12px 0;
