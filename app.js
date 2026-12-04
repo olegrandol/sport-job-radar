@@ -205,6 +205,12 @@
       links.appendChild(a);
     });
     c.appendChild(links);
+    if (ascr.dejaEnPlace) {
+      var done = el("div", "ascr-done");
+      done.appendChild(el("strong", null, "✓ Déjà en place : "));
+      done.appendChild(document.createTextNode(ascr.dejaEnPlace));
+      c.appendChild(done);
+    }
     ascrCard.appendChild(c);
 
     var sv = document.getElementById("ascr-saviezvous");

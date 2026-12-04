@@ -89,6 +89,16 @@ header p { color: var(--muted); font-size: 0.95rem; margin-bottom: 20px; }
 .card a { color: var(--accent); text-decoration: none; font-size: 0.9rem; }
 .card a:hover { text-decoration: underline; }
 .ascr-links { display: flex; gap: 16px; flex-wrap: wrap; margin-top: 4px; }
+.ascr-done {
+  margin-top: 6px;
+  padding: 12px 14px;
+  background: rgba(74, 222, 128, 0.08);
+  border: 1px solid rgba(74, 222, 128, 0.35);
+  border-radius: 8px;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+.ascr-done strong { color: #4ade80; }
 
 .builder {
   background: var(--card);

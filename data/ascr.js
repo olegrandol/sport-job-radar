@@ -11,6 +11,7 @@ window.ASCR = {
     instagram: "https://www.instagram.com/cheminotsrennaisofficiel/",
     calendrier: "https://epreuves.fff.fr/competition/club/500029-a-s-cheminots-rennais/information.html"
   },
+  dejaEnPlace: "Il gère déjà les réseaux du club : résultats en live stories Instagram pour tous les matchs seniors (équipe A à chaque match, équipe B de temps en temps).",
   leSaviezVous: [
     "Le club doit son nom aux cheminots de la SNCF : l'ASCR fait partie de la grande famille des clubs d'entreprises cheminotes, une histoire qui remonte à plusieurs décennies à Rennes.",
     "3 sports sous un même toit : football, futsal ET football gaélique — l'irlandais du club est à Rennes, pas à Dublin.",
@@ -20,13 +21,14 @@ window.ASCR = {
     "L'ASCR a une boutique officielle Macron en ligne — preuve qu'un club de district peut penser merchandising."
   ],
   ideesTerrain: [
-    "Proposer de couvrir le prochain match de l'équipe 1 : quelques photos + un post Instagram (@cheminotsrennaisofficiel a plus de 1 100 abonnés — marge de progression = opportunité).",
-    "Se porter volontaire pour le tournoi annuel du club : billetterie, buvette, animation, Communication — c'est un mini-comité d'organisation à lui tout seul.",
-    "Proposer un petit plan partenariats locaux : les commerces autour du stade Jean Coquelin / square Louis Armand, en échange d'un logo sur les maillots jeunes.",
-    "Monter une page LinkedIn du club : les dirigeants et sponsors y sont, quasi aucun club de district n'y est — différenciation immédiate sur son CV.",
-    "Faire le lien avec son Master : la gestion d'un club de 20 équipes (budget, subventions, école de foot) est un cas d'école de management du sport — en parler dans ses entretiens.",
+    "Capitaliser sur les live stories : les sauvegarder en Highlights Instagram par journée de match (A, B, D2 F) — archive consultable = archive professionnelle, et les parents et joueurs partagent.",
+    "Tenir un bilan de fin de saison chiffré : abonnés gagnés, vues des stories, nombre de matchs couverts. C'est exactement ce qu'un recruteur agence ou club demande en entretien — des chiffres, pas des intentions.",
+    "Proposer un petit budget partenariats : les commerces autour du stade Jean Coquelin sponsorisent contre un logo dans les stories du jour de match — les stories qu'il fait déjà deviennent un support monétisable.",
+    "Monter une page LinkedIn du club : les dirigeants et sponsors y sont, quasi aucun club de district n'y est — et lui seul peut l'alimenter avec la matière des matchs qu'il couvre déjà.",
+    "Faire le lien avec son Master : couvrir une équipe A + B + D2 F en live, c'est de la communication de match professionnelle — le même travail qu'en National ou en féminin, à écrire tel quel dans son CV.",
     "Organiser une soirée supporters / projection avant un gros match : événementiel à petite échelle, mais réel et racontable en entretien.",
-    "Se rapprocher des sections futsal et foot gaélique : 3 publics différents, 3 fois plus d'idées d'événements.",
-    "Demander à gérer l'affichage et le programme des matchs du week-end : régularité + visibilité auprès de tous les dirigeants."
+    "Se rapprocher des sections futsal et foot gaélique : 3 publics différents, 3 fois plus de contenu à produire avec le même savoir-faire.",
+    "Étendre la couverture live à la D2 F systématiquement : le sport féminin est le secteur où les postes se créent — être celui qui couvre une équipe féminine de façon régulière est un vrai signal.",
+    "Créer un récap hebdo en fin de week-end : résultats des 3 équipes seniors en un post carrousel — rythme de publication professionnel, visible des dirigeants et du district."
   ]
 };
