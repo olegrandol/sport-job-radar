@@ -19,6 +19,8 @@ body {
   min-height: 100vh;
   padding: 24px;
   line-height: 1.5;
+  max-width: 1600px;
+  margin: 0 auto;
 }
 
 header h1 { font-size: 1.6rem; margin-bottom: 4px; }
@@ -96,7 +98,7 @@ header p { color: var(--muted); font-size: 0.95rem; margin-bottom: 20px; }
 }
 .ascr-col { display: flex; flex-direction: column; gap: 14px; }
 .ascr-col .builder { max-width: none; }
-@media (max-width: 900px) { .ascr-layout { grid-template-columns: 1fr; } }
+@media (max-width: 719px) { .ascr-layout { grid-template-columns: 1fr; } }
 .ascr-links { display: flex; gap: 16px; flex-wrap: wrap; margin-top: 4px; }
 .ascr-cl {
   padding: 12px 0;
