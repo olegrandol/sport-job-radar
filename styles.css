@@ -89,16 +89,18 @@ header p { color: var(--muted); font-size: 0.95rem; margin-bottom: 20px; }
 .card a { color: var(--accent); text-decoration: none; font-size: 0.9rem; }
 .card a:hover { text-decoration: underline; }
 .ascr-links { display: flex; gap: 16px; flex-wrap: wrap; margin-top: 4px; }
-.ascr-done {
-  margin-top: 6px;
-  padding: 12px 14px;
-  background: rgba(74, 222, 128, 0.08);
-  border: 1px solid rgba(74, 222, 128, 0.35);
-  border-radius: 8px;
-  color: var(--muted);
-  font-size: 0.9rem;
+.ascr-cl {
+  padding: 12px 0;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
 }
-.ascr-done strong { color: #4ade80; }
+.ascr-cl:last-child { border-bottom: none; }
+.ascr-cl-head { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.ascr-cl-resume { color: var(--muted); font-size: 0.9rem; margin: 0; }
+.ascr-cl a { color: var(--accent); text-decoration: none; font-size: 0.9rem; }
+.ascr-cl a:hover { text-decoration: underline; }
 
 .builder {
   background: var(--card);

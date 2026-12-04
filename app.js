@@ -205,13 +205,30 @@
       links.appendChild(a);
     });
     c.appendChild(links);
-    if (ascr.dejaEnPlace) {
-      var done = el("div", "ascr-done");
-      done.appendChild(el("strong", null, "✓ Déjà en place : "));
-      done.appendChild(document.createTextNode(ascr.dejaEnPlace));
-      c.appendChild(done);
-    }
     ascrCard.appendChild(c);
+
+    var classements = ascr.classements;
+    if (classements) {
+      var clBox = document.getElementById("ascr-classements");
+      classements.equipes.forEach(function (eq) {
+        var row = el("div", "ascr-cl");
+        var head = el("div", "ascr-cl-head");
+        var name = el("strong", null, eq.equipe + " — " + eq.championnat);
+        head.appendChild(name);
+        if (eq.rang) head.appendChild(badge(eq.rang, "hot"));
+        row.appendChild(head);
+        if (eq.resume) row.appendChild(el("p", "ascr-cl-resume", eq.resume));
+        var a = el("a", null, "Classement & résultats →");
+        a.href = eq.lien;
+        a.target = "_blank";
+        a.rel = "noopener";
+        row.appendChild(a);
+        clBox.appendChild(row);
+      });
+      var maj = document.getElementById("ascr-classements-maj");
+      maj.textContent = "Snapshot du " + classements.maj + " (saison " + classements.saison +
+        ") — seuls les classements D1 sont mis à jour chaque semaine ; les autres évoluent en direct sur les liens FFF.";
+    }
 
     var sv = document.getElementById("ascr-saviezvous");
     ascr.leSaviezVous.forEach(function (f) { sv.appendChild(el("li", null, f)); });

@@ -2,8 +2,8 @@
 window.ASCR = {
   nom: "ASCR — Association Sportive des Cheminots Rennais",
   sportPrincipal: "Football",
-  sections: ["Football (3 équipes seniors : D1, D3, D2 F)", "Futsal", "Football gaélique"],
-  equipes: "20 équipes (des U6/U11 aux seniors)",
+  sections: ["Football (4 équipes seniors : D1, D3, D4, D2 F)", "Futsal", "Football gaélique"],
+  equipes: "18 équipes en 2026-2027 (des U6/U11 aux seniors)",
   stade: "Stade Jean Coquelin — 10 Square Louis Armand, 35000 Rennes (+ terrain rue Georges Maillols)",
   district: "District Ille-et-Vilaine — Ligue Bretagne (affiliation FFF n° 500029)",
   reseaux: {
@@ -11,13 +11,42 @@ window.ASCR = {
     instagram: "https://www.instagram.com/cheminotsrennaisofficiel/",
     calendrier: "https://epreuves.fff.fr/competition/club/500029-a-s-cheminots-rennais/information.html"
   },
-  dejaEnPlace: "Il gère déjà les réseaux du club : résultats en live stories Instagram pour tous les matchs seniors (équipe A à chaque match, équipe B de temps en temps).",
+  classements: {
+    saison: "2026-2027",
+    maj: "2026-12-04",
+    sourceD1: "https://live.newsouest.fr/sports/foot-district-35-bis/35-division-1-groupe-c-",
+    lienEquipes: "https://epreuves.fff.fr/competition/club/500029-a-s-cheminots-rennais/equipes.html",
+    equipes: [
+      {
+        equipe: "Seniors 1 (équipe A)",
+        championnat: "District 1 — Groupe C",
+        rang: "3e",
+        resume: "16 pts en 8 j. (5V-1N-2D, 19 bp / 10 bc), ex æquo avec Cesson OC (2e) à la différence de buts — à 4 pts du leader AS Vitré. 3 joueurs de l'ASCR dans le top 10 des buteurs du groupe (dont Marius Le Vaillant, 5 buts, 3e).",
+        lien: "https://live.newsouest.fr/sports/foot-district-35-bis/35-division-1-groupe-c-"
+      },
+      {
+        equipe: "Seniors 2 (équipe B)",
+        championnat: "District 3 — Groupe D",
+        lien: "https://epreuves.fff.fr/competition/engagement/438465-district-3/phase/1/1/accueil"
+      },
+      {
+        equipe: "Seniors 3",
+        championnat: "District 4 — Groupe I",
+        lien: "https://epreuves.fff.fr/competition/club/500029-a-s-cheminots-rennais/equipes.html"
+      },
+      {
+        equipe: "Seniors Féminines 1",
+        championnat: "District 2 F — Groupe B",
+        lien: "https://epreuves.fff.fr/competition/engagement/438464-district-2/phase/1/6/classement"
+      }
+    ]
+  },
   leSaviezVous: [
     "Le club doit son nom aux cheminots de la SNCF : l'ASCR fait partie de la grande famille des clubs d'entreprises cheminotes, une histoire qui remonte à plusieurs décennies à Rennes.",
     "3 sports sous un même toit : football, futsal ET football gaélique — l'irlandais du club est à Rennes, pas à Dublin.",
     "Avec 20 équipes de U6 aux seniors, le club organise ou participe à une multitude de rendez-vous chaque saison : tournois, journées à thème, plateaux jeunes.",
     "Stade Jean Coquelin : à deux pas de la gare de Rennes — logique pour des cheminots.",
-    "Les seniors jouent en D1, D3 et D2 du district : 3 niveaux différents au même club, donc des affiches variées chaque week-end.",
+    "Les seniors jouent en D1, D3, D4 et D2 F du district : 4 niveaux différents au même club, donc des affiches variées chaque week-end.",
     "L'ASCR a une boutique officielle Macron en ligne — preuve qu'un club de district peut penser merchandising."
   ],
   ideesTerrain: [
