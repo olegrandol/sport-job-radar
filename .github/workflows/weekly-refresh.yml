@@ -40,7 +40,9 @@ jobs:
           ## Rappel hebdomadaire — vérifier les données du Radar Emploi
 
           ### À vérifier cette semaine
-          - [ ] Classements fin de saison si période mars-juin (National 1, Fédérale 2/3, NM1, Proligue, Élite volley) → `data/clubs.js`
+          - [ ] ASCR : classements D3, D4 et D2 F sur https://epreuves.fff.fr/competition/club/500029-a-s-cheminots-rennais/equipes.html (le D1 se met à jour seul) → `data/ascr.js`
+          - [ ] Classements fin de saison si période mars-juin (Top 14/Pro D2, National 1, N2/N3 rugby, NM1, N1 hand, Élite volley) → `data/clubs.js`
+          - [ ] Réforme rugby 2027-2028 (Nationale 3 / Promotion Nationale) : suivre les montées bretonnes → `data/clubs.js`
           - [ ] Page emploi de Rennes Métropole : https://metropole.rennes.fr (rubrique emploi) → nouvelles offres ?
           - [ ] Nouvelles annonces événementiel/féminin/e-sport repérées via LinkedIn Jobs → ajouter aux cibles
           - [ ] Dates d'événements modifiées → `data/events.js`
