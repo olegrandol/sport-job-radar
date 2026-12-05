@@ -174,9 +174,11 @@
     var q = "";
     if (type.value === "tout") {
       var parts = [];
-      if (role.value) parts.push('(' + role.value + ' OR "' + role.value.toLowerCase() + '")');
+      parts.push(role.value
+        ? '(' + role.value + ' OR "' + role.value.toLowerCase() + '")'
+        : '("chargé de communication" OR "responsable communication" OR "responsable événementiel" OR "chargé d\'événementiel" OR "management du sport")');
       if (sport.value) parts.push('(' + sport.value + ')');
-      parts.push('(club OR ligue OR stade OR arena OR fédération OR "agence événementielle" OR "comité d\u2019organisation" OR collectivité)');
+      parts.push('(sport OR "club sportif" OR ligue OR fédération OR "agence événementielle" OR "comité d\'organisation" OR collectivité)');
       q = parts.join(" AND ") + villePart;
     } else if (type.value === "profilDuMetier") {
       var parts2 = [];

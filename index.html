@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Radar Emploi Sport &amp; Événementiel</title>
-  <link rel="stylesheet" href="styles.css?v=15" />
+  <link rel="stylesheet" href="styles.css?v=16" />
 </head>
 <body>
   <header>
@@ -81,8 +81,45 @@
       <label>Sport
         <select id="li-sport"></select>
       </label>
-      <label>Ville / Région
-        <input type="text" id="li-ville" placeholder="ex : Paris, Lyon, Nantes..." />
+      <label>Ville / Département / Région
+        <input type="text" id="li-ville" list="li-ville-list" placeholder="ex : Rennes, Bretagne, Ille-et-Vilaine..." />
+        <datalist id="li-ville-list">
+          <option value="Rennes"></option>
+          <option value="Rennes Métropole"></option>
+          <option value="Ille-et-Vilaine"></option>
+          <option value="Bretagne"></option>
+          <option value="Saint-Malo"></option>
+          <option value="Fougères"></option>
+          <option value="Vitré"></option>
+          <option value="Cesson-Sévigné"></option>
+          <option value="Saint-Brieuc"></option>
+          <option value="Côtes-d'Armor"></option>
+          <option value="Brest"></option>
+          <option value="Quimper"></option>
+          <option value="Lorient"></option>
+          <option value="Vannes"></option>
+          <option value="Finistère"></option>
+          <option value="Morbihan"></option>
+          <option value="Nantes"></option>
+          <option value="Paris"></option>
+          <option value="Lyon"></option>
+          <option value="Marseille"></option>
+          <option value="Toulouse"></option>
+          <option value="Bordeaux"></option>
+          <option value="Lille"></option>
+          <option value="Strasbourg"></option>
+          <option value="Île-de-France"></option>
+          <option value="Auvergne-Rhône-Alpes"></option>
+          <option value="Occitanie"></option>
+          <option value="Nouvelle-Aquitaine"></option>
+          <option value="Hauts-de-France"></option>
+          <option value="Grand Est"></option>
+          <option value="Provence-Alpes-Côte d'Azur"></option>
+          <option value="Pays de la Loire"></option>
+          <option value="Normandie"></option>
+          <option value="Centre-Val de Loire"></option>
+          <option value="Bourgogne-Franche-Comté"></option>
+        </datalist>
       </label>
       <div class="query-box" id="li-query"></div>
       <div class="query-actions">
@@ -260,6 +297,6 @@
   <script src="data/clubs.js"></script>
   <script src="data/linkedin.js"></script>
   <script src="data/ascr.js"></script>
-  <script src="app.js?v=15"></script>
+  <script src="app.js?v=16"></script>
 </body>
 </html>
