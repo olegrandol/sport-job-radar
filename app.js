@@ -158,17 +158,35 @@
   var copyBtn = document.getElementById("li-copy");
   var openBtn = document.getElementById("li-open");
 
+  var allRoles = el("option", null, "Tout (tous les métiers)");
+  allRoles.value = "";
+  role.appendChild(allRoles);
   (window.LINKEDIN_ROLES || []).forEach(function (r) { role.appendChild(el("option", null, r)); });
+  var allSports = el("option", null, "Tout (tous les sports)");
+  allSports.value = "";
+  sport.appendChild(allSports);
   (window.LINKEDIN_SPORTS || []).forEach(function (s) { sport.appendChild(el("option", null, s)); });
 
   function buildQuery() {
     var t = window.LINKEDIN_TEMPLATES || {};
-    var fn = t[type.value];
+    var v = ville.value.trim();
+    var villePart = v ? ' AND "' + v + '"' : "";
     var q = "";
-    if (fn) {
-      q = type.value === "profilDuMetier"
-        ? fn(role.value, sport.value, ville.value.trim())
-        : fn(ville.value.trim());
+    if (type.value === "tout") {
+      var parts = [];
+      if (role.value) parts.push('(' + role.value + ' OR "' + role.value.toLowerCase() + '")');
+      if (sport.value) parts.push('(' + sport.value + ')');
+      parts.push('(club OR ligue OR stade OR arena OR fédération OR "agence événementielle" OR "comité d\u2019organisation" OR collectivité)');
+      q = parts.join(" AND ") + villePart;
+    } else if (type.value === "profilDuMetier") {
+      var parts2 = [];
+      if (role.value) parts2.push('(' + role.value + ' OR "' + role.value.toLowerCase() + '")');
+      if (sport.value) parts2.push('(' + sport.value + ')');
+      q = parts2.length ? parts2.join(" AND ") : '("chargé de communication" OR "responsable événementiel" OR "management du sport")';
+      q += villePart;
+    } else {
+      var fn = t[type.value];
+      if (fn) q = fn(v);
     }
     out.textContent = q;
     var base = "https://www.linkedin.com/search/results/people/?keywords=" + encodeURIComponent(q);
