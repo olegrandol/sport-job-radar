@@ -154,6 +154,8 @@
   var sport = document.getElementById("li-sport");
   var ville = document.getElementById("li-ville");
   var type = document.getElementById("li-type");
+  var region = document.getElementById("li-region");
+  var dep = document.getElementById("li-dep");
   var out = document.getElementById("li-query");
   var copyBtn = document.getElementById("li-copy");
   var openBtn = document.getElementById("li-open");
@@ -167,10 +169,38 @@
   sport.appendChild(allSports);
   (window.LINKEDIN_SPORTS || []).forEach(function (s) { sport.appendChild(el("option", null, s)); });
 
+  var regions = window.LINKEDIN_REGIONS || {};
+  var optPartout = el("option", null, "Partout (toute la France)");
+  optPartout.value = "";
+  region.appendChild(optPartout);
+  Object.keys(regions).forEach(function (r) {
+    var o = el("option", null, r);
+    o.value = r;
+    region.appendChild(o);
+  });
+
+  function fillDeps() {
+    dep.innerHTML = "";
+    var first = el("option", null, region.value ? "Toute la région" : "Choisir une région d'abord");
+    first.value = "";
+    dep.appendChild(first);
+    if (!region.value) {
+      dep.disabled = true;
+      return;
+    }
+    dep.disabled = false;
+    (regions[region.value] || []).forEach(function (d) {
+      var o = el("option", null, d);
+      o.value = d.replace(/\s*\([0-9AB]+\)\s*$/, "");
+      dep.appendChild(o);
+    });
+  }
+  fillDeps();
+
   function buildQuery() {
     var t = window.LINKEDIN_TEMPLATES || {};
-    var v = ville.value.trim();
-    var villePart = v ? ' AND "' + v + '"' : "";
+    var lieu = ville.value.trim() || dep.value || region.value;
+    var villePart = lieu ? ' AND "' + lieu + '"' : "";
     var q = "";
     if (type.value === "tout") {
       var parts = [];
@@ -195,7 +225,8 @@
     openBtn.dataset.url = base;
   }
 
-  [role, sport, ville, type].forEach(function (s) { s.addEventListener("change", buildQuery); });
+  [role, sport, ville, type, dep].forEach(function (s) { s.addEventListener("change", buildQuery); });
+  region.addEventListener("change", function () { fillDeps(); buildQuery(); });
   ville.addEventListener("input", buildQuery);
   buildQuery();
 
