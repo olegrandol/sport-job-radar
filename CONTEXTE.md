@@ -7,8 +7,7 @@ joins ce fichier ou indique son chemin : il aura le contexte complet sans devoir
 
 - **Application en ligne :** https://olegrandol.github.io/sport-job-radar/
 - **Dépôt :** https://github.com/olegrandol/sport-job-radar
-- **Guide PDF :** https://github.com/olegrandol/sport-job-radar/raw/main/Guide-Radar-Emploi-Sport.pdf
-- **Guide intégré à la page :** onglet « 📖 Guide » de l'application
+- **Guide :** onglet « 📖 Guide » de l'application (le guide ne vit que dans la page ; l'ancien PDF a été abandonné).
 
 ---
 
@@ -50,7 +49,7 @@ B et D2 F parfois), graphismes/affiches (portfolio Canva, comptes @sportgraphism
 7. **⚽ ASCR** — son club (Association Sportive des Cheminots Rennais, stade Jean Coquelin,
    18 équipes) : fiche, classements Équipe A (D1, auto via script), B (D3), C (D4), Seniors F (D2 F),
    liens résultats, idées réseau (il gère déjà les réseaux du club).
-8. **📖 Guide** — le guide intégré dans la page + lien vers le PDF.
+8. **📖 Guide** — le guide intégré dans la page (le PDF a été abandonné : une seule source de vérité).
 
 ---
 
@@ -113,8 +112,8 @@ B et D2 F parfois), graphismes/affiches (portfolio Canva, comptes @sportgraphism
 - **Vérifications avant de pousser** : `node --check app.js` et sur chaque data/*.js modifié ;
   vérifier les IDs HTML↔JS ; après push, contrôler le build Pages
   (`gh api repos/olegrandol/sport-job-radar/pages/builds/latest --jq '{status, commit}'`).
-- **Le PDF** n'est pas généré par le dépôt : script Python (fpdf2 + polices DejaVu) exécuté hors
-  ligne. Pour le mettre à jour, régénérer le fichier et le committer.
+- **L'ancien PDF du guide** était généré par un script Python (fpdf2 + polices DejaVu) exécuté hors
+  ligne. Il a été abandonné et retiré du dépôt : ne pas le réintroduire.
 - **Commits** : messages courts en français ou anglais, un sujet par commit, push direct sur `main`
   (dépôt personnel, Pages sert main).
 
@@ -127,7 +126,11 @@ B et D2 F parfois), graphismes/affiches (portfolio Canva, comptes @sportgraphism
   (plafond d'opérateurs sur compte gratuit) et légales (pas de scraping).
 - **Classements FFF** : seuls ceux d'Ouest-France sont automatisés (D1 ASCR) ; le site FFF bloque
   les robots, les autres divisions se vérifient à la main via l'issue du lundi.
-- **Le PDF et la page Guide racontent la même méthode** : si l'un change, synchroniser l'autre.
+- **Le PDF du guide est abandonné** (décision du propriétaire) : le guide ne vit que dans l'onglet
+  📖 Guide. Ne pas réintroduire de version PDF sans demande explicite ; ne pas dupliquer la doc.
+- **Positionnement assumé** : cet outil est un outil de veille et de recherche, rien d'autre.
+  Il ne poste pas, ne candidate pas, ne prospecte pas à la place de Milo — il l'aide à organiser.
+  Milo est l'acteur : invitations, candidatures, relances, classements manuels, étude marché.
 - **Ton du contenu** : factuel, pas de compliments non sollicités ; les idées pour Instagram/portfolio
   capitalisent sur ce que Milo fait déjà (stories des matchs, graphisme).
 
@@ -179,8 +182,8 @@ d'un assistant à être complaisant.
 
 ## 6. Ce qui reste à faire (idées en attente)
 
-- **PDF** : à jour (8 onglets, onglet Lettres & IA, consignes IA) — le régénérer après chaque
-  évolution majeure de l'app (script Python fpdf2, hors dépôt).
+- **PDF** : abandonné (le guide ne vit que dans l'onglet 📖 Guide ; l'ancien fichier a été retiré
+  du dépôt). Ne plus le mentionner comme livrable.
 - **Étude marché** : les 23 tâches sont dans le To Do ; le document final (note + carte Canva)
   est à produire par Milo.
 - **ASCR** : classements D3, D4 et D2 F à vérifier à la main (issue du lundi).

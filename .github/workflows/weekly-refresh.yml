@@ -47,6 +47,7 @@ jobs:
           - [ ] Nouvelles annonces événementiel/féminin/e-sport repérées via LinkedIn Jobs → ajouter aux cibles
           - [ ] Dates d'événements modifiées → `data/events.js`
           - [ ] Candidatures envoyées cette semaine ? Relances faites ?
+          - [ ] Sauvegarde des candidatures et du To Do faite depuis l'application (boutons « 💾 Sauvegarder »)
 
           ### Règles de saison
           - **Montées en pro** : décidées avril-juin → candidatures mars-juillet
