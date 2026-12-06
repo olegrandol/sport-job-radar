@@ -206,9 +206,9 @@
       var parts = [];
       parts.push(role.value
         ? '("' + role.value + '" OR "' + role.value.toLowerCase() + '")'
-        : '("chargé de communication" OR "responsable communication" OR "responsable événementiel" OR "chargé d\'événementiel" OR "management du sport")');
+        : '("chargé de communication" OR "responsable événementiel" OR "management du sport")');
       if (sport.value) parts.push('("' + sport.value + '")');
-      parts.push('(sport OR "club sportif" OR ligue OR fédération OR "agence événementielle" OR "comité d\'organisation" OR collectivité)');
+      parts.push('(sport OR club OR ligue OR fédération)');
       q = parts.join(" AND ") + villePart;
     } else if (type.value === "profilDuMetier") {
       var parts2 = [];
