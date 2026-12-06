@@ -122,6 +122,8 @@ header p { color: var(--muted); font-size: 0.95rem; margin-bottom: 20px; }
 .guide-table th, .guide-table td { border: 1px solid var(--border); padding: 8px 10px; text-align: left; }
 .guide-table th { background: var(--accent); color: #fff; }
 .guide-table tr:nth-child(odd) td { background: rgba(255, 255, 255, 0.03); }
+.guide-handover { border-left: 3px solid var(--accent); margin-top: 14px; }
+.guide-handover code { background: rgba(255, 255, 255, 0.08); padding: 1px 5px; border-radius: 4px; font-size: 0.88rem; }
 .ascr-liens { margin: 0; padding-left: 18px; display: flex; flex-direction: column; gap: 8px; }
 .ascr-liens a { color: var(--accent); text-decoration: none; font-size: 0.9rem; }
 .ascr-liens a:hover { text-decoration: underline; }
