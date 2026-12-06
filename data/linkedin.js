@@ -102,7 +102,7 @@ window.LINKEDIN_REGIONS = {
 window.LINKEDIN_TEMPLATES = {
   profilDuMetier: function(role, sport, ville) {
     // Pour trouver des personnes À CONTACTER (réseau, conseils, cv relayé)
-    return '(' + role + ' OR "' + role.toLowerCase() + '") AND (' + sport + ')'
+    return '("' + role + '" OR "' + role.toLowerCase() + '") AND ("' + sport + '")'
       + (ville ? ' AND "' + ville + '"' : '');
   },
   recruteursSport: function(ville) {

@@ -205,15 +205,15 @@
     if (type.value === "tout") {
       var parts = [];
       parts.push(role.value
-        ? '(' + role.value + ' OR "' + role.value.toLowerCase() + '")'
+        ? '("' + role.value + '" OR "' + role.value.toLowerCase() + '")'
         : '("chargé de communication" OR "responsable communication" OR "responsable événementiel" OR "chargé d\'événementiel" OR "management du sport")');
-      if (sport.value) parts.push('(' + sport.value + ')');
+      if (sport.value) parts.push('("' + sport.value + '")');
       parts.push('(sport OR "club sportif" OR ligue OR fédération OR "agence événementielle" OR "comité d\'organisation" OR collectivité)');
       q = parts.join(" AND ") + villePart;
     } else if (type.value === "profilDuMetier") {
       var parts2 = [];
-      if (role.value) parts2.push('(' + role.value + ' OR "' + role.value.toLowerCase() + '")');
-      if (sport.value) parts2.push('(' + sport.value + ')');
+      if (role.value) parts2.push('("' + role.value + '" OR "' + role.value.toLowerCase() + '")');
+      if (sport.value) parts2.push('("' + sport.value + '")');
       q = parts2.length ? parts2.join(" AND ") : '("chargé de communication" OR "responsable événementiel" OR "management du sport")';
       q += villePart;
     } else {
