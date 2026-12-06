@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Radar Emploi Sport &amp; Événementiel</title>
-  <link rel="stylesheet" href="styles.css?v=17" />
+  <link rel="stylesheet" href="styles.css?v=18" />
 </head>
 <body>
   <header>
@@ -202,9 +202,13 @@
       <div class="query-actions">
         <button id="td-add">Ajouter</button>
         <button id="td-routine" class="secondary">🗓️ Charger la routine hebdo</button>
+        <button id="td-export" class="secondary">💾 Sauvegarder (fichier)</button>
+        <button id="td-import" class="secondary">📂 Restaurer</button>
+        <input type="file" id="td-file" accept=".json,application/json" hidden />
         <button id="td-clear-done" class="secondary">Effacer les tâches faites</button>
         <button id="td-clear" class="secondary">Vider</button>
       </div>
+      <p class="count" id="td-sauvegarde"></p>
     </div>
     <div class="controls">
       <select id="td-filter">
@@ -266,6 +270,6 @@
   <script src="data/clubs.js"></script>
   <script src="data/linkedin.js"></script>
   <script src="data/ascr.js"></script>
-  <script src="app.js?v=17"></script>
+  <script src="app.js?v=18"></script>
 </body>
 </html>

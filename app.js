@@ -530,6 +530,20 @@
   }
 
   var todo = loadTodo();
+  var TD_META_KEY = "radar-todo-meta-v1";
+  function loadTdMeta() {
+    try { return JSON.parse(localStorage.getItem(TD_META_KEY)) || { modifs: 0, lastExport: null }; }
+    catch (e) { return { modifs: 0, lastExport: null }; }
+  }
+  function saveTdMeta() {
+    try { localStorage.setItem(TD_META_KEY, JSON.stringify(tdMeta)); } catch (e) { /* stockage indisponible */ }
+  }
+  function touchTodo() {
+    tdMeta.modifs = (tdMeta.modifs || 0) + 1;
+    saveTdMeta();
+    renderTdBackup();
+  }
+  var tdMeta = loadTdMeta();
   var TD_SEED = "radar-todo-seed-v1";
   var PRE_LISTE = [
     { cat: "Portfolio", text: "Corriger l'URL du portfolio dans le Linktree : sportgraphisme35.my.canva.site (le lien actuel, sportgrahisme35..., renvoie une erreur 404 — il manque un t)" },
@@ -555,6 +569,7 @@
       if (!present) todo.push({ text: item.text, cat: item.cat, due: "", done: false });
     });
     saveTodo();
+    touchTodo();
     try { localStorage.setItem(TD_SEED, "1"); } catch (e) { /* stockage indisponible */ }
   }
   var tdList = document.getElementById("td-list");
@@ -595,6 +610,7 @@
       box.addEventListener("change", function () {
         td.done = box.checked;
         saveTodo();
+        touchTodo();
         renderTodo();
       });
       head.appendChild(box);
@@ -609,6 +625,7 @@
       del.addEventListener("click", function () {
         todo.splice(todo.indexOf(td), 1);
         saveTodo();
+        touchTodo();
         renderTodo();
       });
       actions.appendChild(del);
@@ -628,6 +645,7 @@
       done: false
     });
     saveTodo();
+    touchTodo();
     document.getElementById("td-text").value = "";
     document.getElementById("td-due").value = "";
     renderTodo();
@@ -644,6 +662,7 @@
     });
     if (!added) return;
     saveTodo();
+    touchTodo();
     renderTodo();
   });
 
@@ -652,6 +671,7 @@
     if (rest.length === todo.length) return;
     todo = rest;
     saveTodo();
+    touchTodo();
     renderTodo();
   });
 
@@ -660,10 +680,69 @@
     if (confirm("Vider toute la liste ?")) {
       todo = [];
       saveTodo();
+      touchTodo();
       renderTodo();
     }
   });
 
   tdFilter.addEventListener("change", renderTodo);
   renderTodo();
+
+  function renderTdBackup() {
+    var line = document.getElementById("td-sauvegarde");
+    if (!line) return;
+    var d = tdMeta.lastExport ? new Date(tdMeta.lastExport).toLocaleString("fr-FR") : "jamais";
+    line.textContent = "💾 Dernière sauvegarde fichier : " + d +
+      (tdMeta.modifs > 0 ? " — ⚠️ " + tdMeta.modifs + " modification(s) non sauvegardée(s)" : " — à jour");
+  }
+
+  document.getElementById("td-export").addEventListener("click", function () {
+    if (!todo.length) return;
+    var t = new Date();
+    var pad = function (n) { return String(n).padStart(2, "0"); };
+    var name = "todo-" + t.getFullYear() + pad(t.getMonth() + 1) + pad(t.getDate()) + ".json";
+    var blob = new Blob([JSON.stringify(todo, null, 2)], { type: "application/json" });
+    var a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = name;
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    URL.revokeObjectURL(a.href);
+    tdMeta = { modifs: 0, lastExport: t.toISOString() };
+    saveTdMeta();
+    renderTdBackup();
+  });
+
+  var tdFile = document.getElementById("td-file");
+  document.getElementById("td-import").addEventListener("click", function () { tdFile.click(); });
+  tdFile.addEventListener("change", function () {
+    var f = tdFile.files[0];
+    if (!f) return;
+    var r = new FileReader();
+    r.onload = function () {
+      var data;
+      try { data = JSON.parse(r.result); } catch (e) { alert("Fichier illisible : JSON attendu."); return; }
+      if (!Array.isArray(data)) { alert("Fichier invalide : liste de tâches attendue."); return; }
+      var clean = data.filter(function (x) { return x && typeof x === "object" && x.text; }).map(function (x) {
+        return {
+          text: String(x.text),
+          cat: String(x.cat || "Autre"),
+          due: String(x.due || ""),
+          done: !!x.done
+        };
+      });
+      if (!confirm("Remplacer la liste actuelle (" + todo.length + " tâche(s)) par le fichier (" + clean.length + " tâche(s)) ?")) return;
+      todo = clean;
+      saveTodo();
+      tdMeta = { modifs: 0, lastExport: new Date().toISOString() };
+      saveTdMeta();
+      renderTodo();
+      renderTdBackup();
+    };
+    r.readAsText(f);
+    tdFile.value = "";
+  });
+
+  renderTdBackup();
 })();
