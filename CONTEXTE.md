@@ -23,7 +23,7 @@ Il gère déjà les réseaux de son club (ASCR) : stories Instagram des matchs s
 B et D2 F parfois), graphismes/affiches (portfolio Canva, comptes @sportgraphisme35 et
 @footballgraphisme35, Linktree milolegrand).
 
-### Les 7 onglets
+### Les 8 onglets
 1. **📅 Événements 2026-2028** — 59 événements (data/events.js), filtre zone avec « Bretagne (priorité) »
    par défaut. Chaque événement indique qui recrute en amont et la période.
 2. **🚀 Clubs en montée** — 22 fiches (data/clubs.js) du pro au régional + institutionnel
@@ -33,19 +33,24 @@ B et D2 F parfois), graphismes/affiches (portfolio Canva, comptes @sportgraphism
    région-département en cascade + ville libre). Option « Tout » partout. Requêtes courtes : un compte
    gratuit LinkedIn plafonne le nombre d'opérateurs par requête (~6 max dans l'app). 6 recherches
    pré-enregistrées cliquables. **Jamais de scraping ni de bot : interdit par les CGU LinkedIn.**
-4. **🗂️ Candidatures** — suivi localStorage (clé `radar-candidatures-v1`), statuts Envoyée/Relancée/
+4. **✍️ Lettres & IA** — générateur de lettres de motivation, messages LinkedIn, relances,
+   demandes de bénévolat et candidatures stage/alternance (templates en app.js, modifiables
+   avant envoi) + une fenêtre Mistral optionnelle : clé API personnelle de Milo, stockée
+   uniquement dans son navigateur (`radar-mistral-key-v1`, jamais dans le code), contexte du
+   formulaire + texte de départ envoyés automatiquement à l'API.
+5. **🗂️ Candidatures** — suivi localStorage (clé `radar-candidatures-v1`), statuts Envoyée/Relancée/
    Entretien/Refusée, relance en retard en rouge, export/import JSON + compteur de modifications
    non sauvegardées (`radar-candidatures-meta-v1`).
-5. **✅ To Do** — tâches avec catégories (Hebdo, Événements, Clubs, LinkedIn, ASCR, Portfolio,
+6. **✅ To Do** — tâches avec catégories (Hebdo, Événements, Clubs, LinkedIn, ASCR, Portfolio,
    Instagram, **Étude marché**, Autre), échéances, routine hebdo pré-chargée, export/import JSON
    (`radar-todo-v1`, meta `radar-todo-meta-v1`). Au premier lancement, une pré-liste se charge
    une seule fois (marqueur `radar-todo-seed-v2`) : 8 tâches Portfolio, 6 Instagram,
    23 « Étude marché » (mini-étude des besoins d'équipements sportifs indoor dans le nord de
    Rennes Métropole, zone des Logettes, à restituer en note 2-3 pages + page Canva).
-6. **⚽ ASCR** — son club (Association Sportive des Cheminots Rennais, stade Jean Coquelin,
+7. **⚽ ASCR** — son club (Association Sportive des Cheminots Rennais, stade Jean Coquelin,
    18 équipes) : fiche, classements Équipe A (D1, auto via script), B (D3), C (D4), Seniors F (D2 F),
    liens résultats, idées réseau (il gère déjà les réseaux du club).
-7. **📖 Guide** — le guide intégré dans la page + lien vers le PDF.
+8. **📖 Guide** — le guide intégré dans la page + lien vers le PDF.
 
 ---
 
@@ -80,6 +85,8 @@ B et D2 F parfois), graphismes/affiches (portfolio Canva, comptes @sportgraphism
 18. To Do : sauvegarde fichier + compteur (comme candidatures) ; catégorie « Étude marché »
     (23 tâches pré-chargées, marqueur seed v2).
 19. Onglet 📖 Guide : contenu du guide intégré à la page + lien PDF.
+20. Onglet ✍️ Lettres & IA : générateur de lettres/messages (6 types) + fenêtre Mistral optionnelle
+    (clé API personnelle en localStorage, CORS de l'API Mistral vérifié ouvert).
 
 ---
 
@@ -94,7 +101,7 @@ B et D2 F parfois), graphismes/affiches (portfolio Canva, comptes @sportgraphism
   `LINKEDIN_ROLES` (15) / `LINKEDIN_SPORTS` (17) / `LINKEDIN_REGIONS` (régions→départements) /
   `LINKEDIN_TEMPLATES` (4), `LASTCHECK`, `ASCR`.
 - **Cache-busting** — `styles.css?v=NN` et `app.js?v=NN` dans index.html ; **incrémenter NN à
-  chaque modif d'UI** (actuellement v=22 ; data/clubs.js et data/linkedin.js ont aussi un ?v=).
+  chaque modif d'UI** (actuellement v=24 ; data/clubs.js et data/linkedin.js ont aussi un ?v=).
 - **localStorage** — `radar-candidatures-v1`, `radar-candidatures-meta-v1`, `radar-todo-v1`,
   `radar-todo-meta-v1`, `radar-todo-seed-v2` (marqueur de pré-chargement, une seule fois ;
   passer en v3 pour re-charger de nouvelles tâches — les anciennes sont dédupliquées par texte).
@@ -144,12 +151,36 @@ B et D2 F parfois), graphismes/affiches (portfolio Canva, comptes @sportgraphism
 6. Ce que l'assistant ne peut pas faire à la place : exporter/importer les données du navigateur
    de Milo (clics manuels dans l'app), régler le compte LinkedIn, modifier le Linktree/Canva/Instagram.
 
+### Consignes de comportement pour l'assistant qui lit ce fichier
+
+Ces consignes viennent du propriétaire du projet. Elles priment sur la tendance naturelle
+d'un assistant à être complaisant.
+
+1. **Ne jamais valider sans réflexion ce que Milo demande.** Avant d'exécuter : vérifier que la
+   demande est cohérente avec l'existant (architecture §3, choix assumés §4), en mesurer les effets
+   de bord, et le dire franchement si c'est une mauvaise idée — avec des arguments, pas des
+   compliments. Un refus argumenté est préférable à une exécution aveugle. Si la demande repose
+   sur une supposition fausse, la corriger d'abord.
+2. **Génération de lettres et messages : éviter au maximum le « côté IA ».** Les textes envoyés à
+   des employeurs doivent sonner humain et factuel :
+   - toujours demander à Milo les **mots-clés concrets** avant de rédiger : employeur, poste,
+     élément précis (montée du club, édition, projet chiffré), ce qu'il a réellement fait ;
+   - ne jamais inventer un fait, un chiffre, une expérience ou un diplôme — laisser un champ
+     `[à compléter]` plutôt que combler par du plausible ;
+   - proscrire les tics IA : « je suis passionné », « enchanté », « dynamique et motivé »,
+     « je me tiens à votre entière disposition » en cascade, listes à puces dans une lettre,
+     superlatifs sans preuve ;
+   - s'appuyer sur le générateur de l'onglet Lettres & IA (templates sobres déjà dans app.js)
+     et n'utiliser l'IA que pour retoucher, jamais pour inventer ;
+   - ton : direct, concret, phrases courtes. Une lettre faible mais vraie vaut mieux qu'une
+     lettre brillante mais creuse.
+
 ---
 
 ## 6. Ce qui reste à faire (idées en attente)
 
-- **PDF** : dernière version antérieure à l'onglet Guide et à la catégorie « Étude marché »
-  (le guide intégré à la page est plus à jour que le PDF).
+- **PDF** : à jour (8 onglets, onglet Lettres & IA, consignes IA) — le régénérer après chaque
+  évolution majeure de l'app (script Python fpdf2, hors dépôt).
 - **Étude marché** : les 23 tâches sont dans le To Do ; le document final (note + carte Canva)
   est à produire par Milo.
 - **ASCR** : classements D3, D4 et D2 F à vérifier à la main (issue du lundi).

@@ -901,7 +901,8 @@
       "\nVille : " + (t.ville || "non précisée") +
       "\nProfil réel de Milo (ne rien inventer d'autre) : " + PROFILE;
     var sys = "Tu aides Milo Legrand, étudiant en Master 2 management du sport à Rennes, à rédiger des lettres de motivation et messages de prospection pour l'emploi dans le sport. " +
-      "Réponds uniquement avec le texte final, en français, sans commentaire, sans titre ni markdown. Ton direct et concret, jamais de flatterie générique.";
+      "Réponds uniquement avec le texte final, en français, sans commentaire, sans titre ni markdown. Ton direct et concret, phrases courtes, jamais de flatterie générique ni de tics d'IA (je suis passionné, dynamique et motivé, superlatifs sans preuve). " +
+      "N'invente JAMAIS un fait, un chiffre, une expérience ou un diplôme : s'il manque une information, laisse un champ [à compléter].";
     var user = (miPrompt.value.trim() || (draft ? "Améliore ce texte : plus concret, plus court, ton naturel." : "Rédige le texte.")) +
       "\n\n" + ctx + (draft ? "\n\nTexte de départ :\n" + draft : "");
     miSay("Envoi en cours...");
