@@ -100,7 +100,7 @@ Le petit onglet dédié à ton club (ASCR, stade Jean Coquelin, 18 équipes, foo
 ## 6. ✅ Onglet « To Do »
 
 ### Ce que c'est
-Ta liste de tâches, enregistrée dans ton navigateur : texte, catégorie (Hebdo, Événements, Clubs, LinkedIn, ASCR, Autre) et échéance optionnelle. Les tâches dont l'échéance est passée passent en rouge, les tâches faites passent en bas de liste barrées.
+Ta liste de tâches, enregistrée dans ton navigateur : texte, catégorie (Hebdo, Événements, Clubs, LinkedIn, ASCR, Portfolio, Instagram, Étude marché, Autre) et échéance optionnelle. Les tâches dont l'échéance est passée passent en rouge, les tâches faites passent en bas de liste barrées.
 
 ### La routine hebdo
 Le bouton **🗓️ Charger la routine hebdo** insère d'un coup le plan d'action de la semaine :
@@ -112,6 +112,12 @@ Le bouton **🗓️ Charger la routine hebdo** insère d'un coup le plan d'actio
 - Lire les pages Carrières de 3 organisateurs ou agences
 
 Les tâches déjà présentes ne sont pas dupliquées : recharge-la chaque lundi, complète-la avec tes propres tâches, et coche au fil de la semaine.
+
+### La pré-liste chargée au premier lancement
+Trois chantiers sont pré-chargés sous forme de tâches à cocher :
+- **Portfolio** (8 tâches) : corriger l'URL du portfolio dans le Linktree, chiffrer les projets, nommer les clubs, CV en PDF...
+- **Instagram** (6 tâches) : carton de score dans l'heure, Reels, watermark, bilan stats mensuel...
+- **Étude marché** (23 tâches) : la mini-étude « quels équipements sportifs indoor manquent dans le nord de Rennes Métropole, et quels locaux vacants pourraient les accueillir » — décomposée de bout en bout : données open data Rennes Métropole / INSEE / Compendium fédéral, questionnaire via l'ASCR, annonces immobilières et visites des zones des Logettes / Bersandières, PLU et hauteur sous plafond, seuil économique, note de 2-3 pages + page visuelle Canva, envoi à la Direction des sports de Rennes Métropole, aux mairies, au CROS 35 et aux opérateurs (UrbanSoccer, Breizh Padel, Le Five), puis relances. Objectif : un document court, chiffré et daté qui ouvre des échanges — pas un business plan.
 
 ---
 

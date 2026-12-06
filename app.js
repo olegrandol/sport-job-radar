@@ -544,7 +544,7 @@
     renderTdBackup();
   }
   var tdMeta = loadTdMeta();
-  var TD_SEED = "radar-todo-seed-v1";
+  var TD_SEED = "radar-todo-seed-v2";
   var PRE_LISTE = [
     { cat: "Portfolio", text: "Corriger l'URL du portfolio dans le Linktree : sportgraphisme35.my.canva.site (le lien actuel, sportgrahisme35..., renvoie une erreur 404 — il manque un t)" },
     { cat: "Portfolio", text: "Linktree : réécrire la bio (Graphisme sportif — affiches, cartons de scores, couverture de matchs — Ille-et-Vilaine) et passer Portfolio en premier lien" },
@@ -559,7 +559,30 @@
     { cat: "Instagram", text: "Instagram : transformer les meilleurs moments en Reels (7-15 s + carton de score, le soir même)" },
     { cat: "Instagram", text: "Instagram : taguer les joueurs et le club adverse sur les cartons de score" },
     { cat: "Instagram", text: "Instagram : ajouter le watermark @sportgraphisme35 sur chaque visuel" },
-    { cat: "Instagram", text: "Instagram : chaque fin de mois, regarder les stats (portée non-abonnés, partages) et refaire les formats qui marchent" }
+    { cat: "Instagram", text: "Instagram : chaque fin de mois, regarder les stats (portée non-abonnés, partages) et refaire les formats qui marchent" },
+    { cat: "Étude marché", text: "Étude marché : écrire la question de recherche — quels besoins d'équipements sportifs indoor non couverts dans le nord de Rennes Métropole, et quels locaux vacants pourraient les accueillir" },
+    { cat: "Étude marché", text: "Étude marché : créer le dossier de travail (Canva + documents) et fixer une date de restitution (2-3 semaines)" },
+    { cat: "Étude marché", text: "Étude marché : open data Rennes Métropole — télécharger la carte des équipements sportifs de proximité et lister l'offre existante au nord (Montgermont, La Chapelle-des-Fougeretz, Pacé, Saint-Grégoire)" },
+    { cat: "Étude marché", text: "Étude marché : pointer les projets concurrents annoncés (Breizh Padel nord de Rennes 2027, complexe couvert de Liffré fin 2026, UrbanSoccer Cap Malo)" },
+    { cat: "Étude marché", text: "Étude marché : INSEE — population et pyramide des âges des communes du secteur (15-25 ans = foot5/fitness, 45-65 ans = padel/tennis)" },
+    { cat: "Étude marché", text: "Étude marché : Compendium fédéral (ministère des sports) — licences par sport en Ille-et-Vilaine sur 3 dernières années (padel, escalade, football, basket, hand)" },
+    { cat: "Étude marché", text: "Étude marché : tester la saturation — essayer de réserver un créneau type en semaine et le samedi à Cap Malo, Breizh Padel et Le Garden (délais = demande non couverte)" },
+    { cat: "Étude marché", text: "Étude marché : créer le questionnaire de 8 questions (pratiques actuelles, envies, créneaux, budget) sur Google Form" },
+    { cat: "Étude marché", text: "Étude marché : diffuser le questionnaire via l'ASCR (parents, seniors A/B/C, district), objectif 30-50 réponses" },
+    { cat: "Étude marché", text: "Étude marché : réaliser 3-4 entretiens courts avec des dirigeants de clubs du secteur nord et noter leurs citations" },
+    { cat: "Étude marché", text: "Étude marché : lister les annonces de locaux d'activités à louer au nord (BNP RE, Arthur Loyd, Geolocaux, Blot, SeLoger bureaux-commerces) : surface, hauteur libre, loyer, disponibilité" },
+    { cat: "Étude marché", text: "Étude marché : visite sur place des zones des Logettes et Bersandières — photos, état des bâtiments, stationnement, comptage des locaux vides" },
+    { cat: "Étude marché", text: "Étude marché : vérifier la hauteur sous plafond de chaque local (foot5 ~7 m, padel ~8 m, badminton ~9 m, escalade 12 m+) — c'est elle qui dicte les sports possibles" },
+    { cat: "Étude marché", text: "Étude marché : appeler le service urbanisme de Montgermont et La Chapelle-des-Fougeretz — le sport marchand est-il autorisé en zone d'activités (PLU) ?" },
+    { cat: "Étude marché", text: "Étude marché : vérifier l'accessibilité bus STAR (lignes 52/68) et le stationnement des sites repérés" },
+    { cat: "Étude marché", text: "Étude marché : rassembler les repères économiques — terrain padel 30-50 k€, foot5 60-100 k€, créneau foot5 60-80 €/h, loyers des locaux repérés" },
+    { cat: "Étude marché", text: "Étude marché : calculer le seuil de remplissage — heures/semaine nécessaires pour couvrir le loyer d'un hall de ~800 m² (tableau d'une page)" },
+    { cat: "Étude marché", text: "Étude marché : rédiger la note de 2-3 pages (offre existante, demande, locaux, seuil économique, recommandation)" },
+    { cat: "Étude marché", text: "Étude marché : créer la page visuelle carte des opportunités dans Canva (locaux × sports possibles × besoins identifiés)" },
+    { cat: "Étude marché", text: "Étude marché : relire, dater et signer le document (Milo Legrand, Master 2 management du sport)" },
+    { cat: "Étude marché", text: "Étude marché : envoyer le document + demande d'échange de 15 min à la Direction des sports de Rennes Métropole, aux mairies Montgermont/La Chapelle et au CROS 35" },
+    { cat: "Étude marché", text: "Étude marché : envoyer aux opérateurs privés (UrbanSoccer Cap Malo, Breizh Padel, Le Five) avec la même demande de retour" },
+    { cat: "Étude marché", text: "Étude marché : relancer sous 2 semaines les personnes qui n'ont pas répondu" }
   ];
   var dejaSeede = false;
   try { dejaSeede = !!localStorage.getItem(TD_SEED); } catch (e) { dejaSeede = true; }
