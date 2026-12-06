@@ -115,6 +115,13 @@ header p { color: var(--muted); font-size: 0.95rem; margin-bottom: 20px; }
 .club-links { display: flex; gap: 16px; flex-wrap: wrap; margin-top: 8px; }
 .club-links a { color: var(--accent); text-decoration: none; font-size: 0.9rem; }
 .club-links a:hover { text-decoration: underline; }
+#panel-guide .card ul { margin: 10px 0 0; padding-left: 20px; }
+#panel-guide .card li { margin: 5px 0; line-height: 1.45; }
+#panel-guide .note a { color: var(--accent); }
+.guide-table { width: 100%; border-collapse: collapse; margin: 12px 0 14px; font-size: 0.92rem; }
+.guide-table th, .guide-table td { border: 1px solid var(--border); padding: 8px 10px; text-align: left; }
+.guide-table th { background: var(--accent); color: #fff; }
+.guide-table tr:nth-child(odd) td { background: rgba(255, 255, 255, 0.03); }
 .ascr-liens { margin: 0; padding-left: 18px; display: flex; flex-direction: column; gap: 8px; }
 .ascr-liens a { color: var(--accent); text-decoration: none; font-size: 0.9rem; }
 .ascr-liens a:hover { text-decoration: underline; }
