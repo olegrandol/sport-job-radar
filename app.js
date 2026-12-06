@@ -768,4 +768,169 @@
   });
 
   renderTdBackup();
+
+  // ---------- Module 7 : générateur de lettres + fenêtre Mistral ----------
+  var PROFILE = "Titulaire d'une licence STAPS management du sport et d'un Master 2 management du sport (Rennes), je gère en parallèle les réseaux sociaux de mon club, l'ASCR (Association Sportive des Cheminots Rennais) : couverture live des matchs seniors en stories Instagram, cartons de score, bilans chiffrés de fin de saison.";
+
+  var ltType = document.getElementById("lt-type");
+  var ltEmployeur = document.getElementById("lt-employeur");
+  var ltPoste = document.getElementById("lt-poste");
+  var ltAccroche = document.getElementById("lt-accroche");
+  var ltVille = document.getElementById("lt-ville");
+  var ltOutput = document.getElementById("lt-output");
+
+  var LT_LABELS = {
+    spont: "Lettre de motivation — candidature spontanée",
+    offre: "Lettre de motivation — réponse à une offre",
+    dm: "Message LinkedIn — premier contact",
+    relance: "Message de relance",
+    benevol: "Demande de bénévolat / mission événementielle",
+    stage: "Candidature stage ou alternance"
+  };
+
+  function ltValues() {
+    return {
+      type: ltType.value,
+      employeur: ltEmployeur.value.trim(),
+      poste: ltPoste.value.trim(),
+      accroche: ltAccroche.value.trim(),
+      ville: ltVille.value.trim()
+    };
+  }
+
+  function ltDate() {
+    return new Date().toLocaleDateString("fr-FR", { day: "numeric", month: "long", year: "numeric" });
+  }
+
+  function buildLetter(t) {
+    var emp = t.employeur || "[employeur]";
+    var poste = t.poste || "[poste visé]";
+    var acc = t.accroche || "[élément concret : montée du club, édition à venir, projet...]";
+    var date = ltDate();
+    var accrochePhrase = "Suivant avec attention l'actualité de " + emp + " (" + acc + "), ";
+    var head = (t.ville ? t.ville + ", " : "") + date + "\n\n";
+
+    if (t.type === "dm") {
+      return "Bonjour,\n\n" +
+        (t.accroche ? acc.charAt(0).toUpperCase() + acc.slice(1) + " — bravo pour ça. " : "Je suis votre actualité. ") +
+        "Je termine un Master 2 management du sport à Rennes et je gère les réseaux sociaux de mon club " +
+        "(stories de match en direct, bilans chiffrés). Je me développe dans la com et l'événementiel sportif " +
+        "et j'aimerais échanger 10 minutes sur votre parcours chez " + emp + ".\n\nBonne journée,\nMilo";
+    }
+    if (t.type === "relance") {
+      return head + "Madame, Monsieur,\n\n" +
+        "Je me permets de revenir vers vous au sujet de ma candidature pour un poste de " + poste + ", " +
+        "envoyée il y a deux semaines. " + (t.accroche ? acc + " me confirme que " + emp + " est là où je veux agir. " : "") +
+        "Je reste disponible pour un échange à votre convenance.\n\nBien cordialement,\nMilo Legrand";
+    }
+
+    var objet = {
+      spont: "candidature spontanée — " + poste,
+      offre: "candidature — " + poste,
+      benevol: "proposition de bénévolat — " + poste,
+      stage: "candidature stage / alternance — " + poste
+    }[t.type] || "candidature — " + poste;
+
+    var intro = {
+      spont: accrochePhrase + "je me permets de vous adresser ma candidature pour un poste de " + poste + ".",
+      offre: "Votre offre pour un poste de " + poste + " a immédiatement retenu mon attention : " + acc + ". Je vous adresse ma candidature.",
+      benevol: accrochePhrase + "je souhaiterais vous proposer mon aide comme bénévole sur " + poste + ".",
+      stage: "Dans le cadre de mon Master 2 management du sport (Rennes), je recherche un stage ou une alternance et je souhaite rejoindre votre équipe sur " + poste + (t.accroche ? ", motivé par un élément précis : " + acc : ".")
+    }[t.type] || accrochePhrase + "je vous adresse ma candidature.";
+
+    var corps = "\n\n" + PROFILE + " Je sais produire du contenu qui sert des résultats concrets : audience, partenaires, bénévoles mobilisés.";
+    var projet = "\n\nCe qui me conduit vers " + emp + " : mettre ce savoir-faire au service d'une structure qui grandit, et apprendre auprès de son équipe.";
+    var fin = "\n\nJe reste à votre disposition pour un entretien, à votre convenance.\n\nMilo Legrand\n[téléphone] · [e-mail]";
+
+    if (t.type === "benevol") {
+      projet = "\n\nDisponible en week-end comme en semaine pour les temps forts, je connais les contraintes d'un club amateur (j'y gère les réseaux) et je m'adapte vite.";
+    }
+    if (t.type === "stage") {
+      projet = "\n\nCe stage (ou cette alternance) serait pour moi l'occasion de mettre en pratique, en conditions réelles, ce que la gestion des réseaux de mon club m'a appris : réactivité, régularité, mesure des résultats.";
+    }
+
+    return head + "Objet : " + objet + "\n\nMadame, Monsieur,\n\n" + intro + corps + projet + fin;
+  }
+
+  document.getElementById("lt-generate").addEventListener("click", function () {
+    ltOutput.value = buildLetter(ltValues());
+  });
+
+  document.getElementById("lt-copy").addEventListener("click", function () {
+    if (!ltOutput.value) { alert("Générez d'abord le texte."); return; }
+    navigator.clipboard.writeText(ltOutput.value).then(function () { flashCopy(ltOutput); });
+  });
+
+  function flashCopy(textarea) {
+    var old = textarea.style.borderColor;
+    textarea.style.borderColor = "#2dd4a7";
+    setTimeout(function () { textarea.style.borderColor = old; }, 800);
+  }
+
+  // Fenêtre Mistral
+  var MI_KEY = "radar-mistral-key-v1";
+  var miKey = document.getElementById("mi-key");
+  var miModel = document.getElementById("mi-model");
+  var miPrompt = document.getElementById("mi-prompt");
+  var miStatus = document.getElementById("mi-status");
+  var miOutput = document.getElementById("mi-output");
+  miKey.value = localStorage.getItem(MI_KEY) || "";
+
+  function renderMiStatus() {
+    miStatus.textContent = miKey.value.trim()
+      ? "Clé enregistrée dans ce navigateur (localstorage)."
+      : "Aucune clé — crée-en une sur console.mistral.ai (offre gratuite limitée).";
+  }
+  miKey.addEventListener("change", function () {
+    localStorage.setItem(MI_KEY, miKey.value.trim());
+    renderMiStatus();
+  });
+  renderMiStatus();
+
+  function miSay(msg) { miStatus.textContent = msg; }
+
+  document.getElementById("mi-send").addEventListener("click", function () {
+    var key = miKey.value.trim();
+    if (!key) { alert("Colle d'abord ta clé API Mistral (console.mistral.ai). Elle reste dans ce navigateur."); return; }
+    var t = ltValues();
+    var draft = ltOutput.value.trim();
+    var ctx = "Type de document : " + (LT_LABELS[t.type] || t.type) +
+      "\nDestinataire : " + (t.employeur || "non précisé") +
+      "\nPoste / objet : " + (t.poste || "non précisé") +
+      "\nÉlément concret à mentionner : " + (t.accroche || "aucun") +
+      "\nVille : " + (t.ville || "non précisée") +
+      "\nProfil réel de Milo (ne rien inventer d'autre) : " + PROFILE;
+    var sys = "Tu aides Milo Legrand, étudiant en Master 2 management du sport à Rennes, à rédiger des lettres de motivation et messages de prospection pour l'emploi dans le sport. " +
+      "Réponds uniquement avec le texte final, en français, sans commentaire, sans titre ni markdown. Ton direct et concret, jamais de flatterie générique.";
+    var user = (miPrompt.value.trim() || (draft ? "Améliore ce texte : plus concret, plus court, ton naturel." : "Rédige le texte.")) +
+      "\n\n" + ctx + (draft ? "\n\nTexte de départ :\n" + draft : "");
+    miSay("Envoi en cours...");
+    fetch("https://api.mistral.ai/v1/chat/completions", {
+      method: "POST",
+      headers: { "Content-Type": "application/json", "Authorization": "Bearer " + key },
+      body: JSON.stringify({
+        model: miModel.value,
+        temperature: 0.4,
+        messages: [{ role: "system", content: sys }, { role: "user", content: user }]
+      })
+    }).then(function (r) {
+      if (r.status === 401) { miSay("Clé refusée (401) : vérifie ta clé API."); return null; }
+      if (r.status === 429) { miSay("Quota atteint ou trop de requêtes (429) : réessaie plus tard."); return null; }
+      if (!r.ok) { miSay("Erreur " + r.status + " de l'API Mistral."); return null; }
+      return r.json();
+    }).then(function (data) {
+      if (!data) return;
+      var txt = data.choices && data.choices[0] && data.choices[0].message && data.choices[0].message.content;
+      if (!txt) { miSay("Réponse inattendue de l'API."); return; }
+      miOutput.value = txt.trim();
+      miSay("Réponse reçue — relis et personnalise avant d'envoyer.");
+    }).catch(function (e) {
+      miSay("Erreur réseau : " + e.message);
+    });
+  });
+
+  document.getElementById("mi-copy").addEventListener("click", function () {
+    if (!miOutput.value) { alert("Aucune réponse à copier."); return; }
+    navigator.clipboard.writeText(miOutput.value).then(function () { flashCopy(miOutput); });
+  });
 })();

@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Radar Emploi Sport &amp; Événementiel</title>
-  <link rel="stylesheet" href="styles.css?v=23" />
+  <link rel="stylesheet" href="styles.css?v=24" />
 </head>
 <body>
   <header>
@@ -17,6 +17,7 @@
     <button class="active" data-target="panel-events">📅 Événements 2026-2028</button>
     <button data-target="panel-clubs">🚀 Clubs en montée (régionale, nationale, pro)</button>
     <button data-target="panel-linkedin">🔍 Générateur LinkedIn</button>
+    <button data-target="panel-lettres">✍️ Lettres &amp; IA</button>
     <button data-target="panel-candid">🗂️ Candidatures</button>
     <button data-target="panel-todo">✅ To Do</button>
     <button data-target="panel-ascr">⚽ ASCR</button>
@@ -117,6 +118,75 @@
         <li><a href="https://www.linkedin.com/jobs/search/?keywords=sport%20f%C3%A9minin%20communication&amp;location=France" target="_blank" rel="noopener">Jobs — Sport féminin, communication<span>Le secteur où les postes se créent</span></a></li>
         <li><a href="https://www.linkedin.com/search/results/people/?keywords=charg%C3%A9%20de%20communication%20club%20sportif%20Bretagne" target="_blank" rel="noopener">Profils — Chargés de com de clubs, Bretagne<span>À qui envoyer les 10 invitations du jour</span></a></li>
       </ul>
+    </div>
+  </section>
+
+  <section id="panel-lettres" class="panel">
+    <div class="builder">
+      <h4>✍️ Générateur de lettres et de messages</h4>
+      <div class="candid-form">
+        <label class="candid-full">Type de document
+          <select id="lt-type">
+            <option value="spont">Lettre de motivation — candidature spontanée</option>
+            <option value="offre">Lettre de motivation — réponse à une offre</option>
+            <option value="dm">Message LinkedIn — premier contact</option>
+            <option value="relance">Message de relance (+ 2 semaines)</option>
+            <option value="benevol">Demande de bénévolat / mission événementielle</option>
+            <option value="stage">Candidature stage ou alternance</option>
+          </select>
+        </label>
+        <label class="candid-full">Employeur / destinataire
+          <input type="text" id="lt-employeur" placeholder="ex : RC Vannes, Rennes Métropole, comité du Marathon Vert..." />
+        </label>
+        <label>Poste / objet
+          <input type="text" id="lt-poste" placeholder="ex : chargé de communication, billetterie..." />
+        </label>
+        <label>Élément concret à mentionner
+          <input type="text" id="lt-accroche" placeholder="ex : la montée en Top 14, l'édition 2026, l'équipe D2 F..." />
+        </label>
+        <label>Ville (facultatif)
+          <input type="text" id="lt-ville" placeholder="ex : Rennes" />
+        </label>
+      </div>
+      <div class="query-actions">
+        <button id="lt-generate">Générer le texte</button>
+        <button id="lt-copy" class="secondary">Copier</button>
+      </div>
+      <textarea id="lt-output" rows="14" spellcheck="true" placeholder="Le texte généré apparaîtra ici — modifiable à la main avant envoi."></textarea>
+    </div>
+    <div class="builder mistral-box">
+      <h4>🤖 Fenêtre Mistral — rédiger ou améliorer avec l'IA (optionnel)</h4>
+      <div class="note small">
+        Fonctionne avec une <strong>clé API personnelle</strong>, à créer sur <a href="https://console.mistral.ai" target="_blank" rel="noopener">console.mistral.ai</a>
+        (offre gratuite limitée disponible). La clé est enregistrée <strong>uniquement dans ce navigateur</strong> :
+        elle n'apparaît nulle part dans le code du site et n'est envoyée qu'à Mistral.
+      </div>
+      <div class="candid-form">
+        <label>Clé API Mistral
+          <input type="password" id="mi-key" placeholder="colle ta clé ici" autocomplete="off" />
+        </label>
+        <label>Modèle
+          <select id="mi-model">
+            <option value="mistral-small-latest">mistral-small-latest (rapide)</option>
+            <option value="mistral-medium-latest">mistral-medium-latest</option>
+            <option value="mistral-large-latest">mistral-large-latest (le meilleur)</option>
+          </select>
+        </label>
+      </div>
+      <label>Consigne (le contexte du formulaire ci-dessus et le texte généré sont envoyés automatiquement)
+        <textarea id="mi-prompt" rows="3" placeholder="ex : rends cette lettre plus percutante, 200 mots maximum"></textarea>
+      </label>
+      <div class="query-actions">
+        <button id="mi-send">Envoyer à Mistral</button>
+        <button id="mi-copy" class="secondary">Copier la réponse</button>
+      </div>
+      <div class="count" id="mi-status"></div>
+      <textarea id="mi-output" rows="10" spellcheck="true" placeholder="La réponse de Mistral apparaîtra ici — modifiable avant envoi."></textarea>
+    </div>
+    <div class="note">
+      💡 <strong>Règle d'or</strong> : le texte généré (formulaire ou IA) est une base à personnaliser —
+      nommer un événement ou un club précis reste ce qui fait la différence. Relire avant d'envoyer :
+      l'IA se trompe parfois de ton ou invente un détail.
     </div>
   </section>
 
@@ -369,9 +439,9 @@
 
   <script src="data/lastcheck.js"></script>
   <script src="data/events.js"></script>
-  <script src="data/clubs.js?v=23"></script>
-  <script src="data/linkedin.js?v=23"></script>
+  <script src="data/clubs.js?v=24"></script>
+  <script src="data/linkedin.js?v=24"></script>
   <script src="data/ascr.js"></script>
-  <script src="app.js?v=23"></script>
+  <script src="app.js?v=24"></script>
 </body>
 </html>

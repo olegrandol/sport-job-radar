@@ -254,3 +254,24 @@ header p { color: var(--muted); font-size: 0.95rem; margin-bottom: 20px; }
 .todo-text { font-weight: 600; font-size: 1rem; }
 .todo-done .todo-text { text-decoration: line-through; color: var(--muted); }
 .todo-done { opacity: 0.75; }
+#panel-lettres .builder { max-width: none; }
+#panel-lettres textarea,
+.builder textarea {
+  width: 100%;
+  margin-top: 12px;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  color: var(--text);
+  padding: 12px;
+  font-family: inherit;
+  font-size: 0.92rem;
+  line-height: 1.5;
+  resize: vertical;
+}
+#panel-lettres textarea:focus { outline: 1px solid var(--accent); }
+.mistral-box { border: 1px solid var(--accent2); margin-top: 16px; }
+.mistral-box h4 { color: var(--accent2); }
+.note.small { font-size: 0.85rem; margin: 8px 0 12px; }
+.note a { color: var(--accent); }
+#mi-status { margin: 8px 0 4px; }
