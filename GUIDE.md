@@ -114,10 +114,18 @@ Le bouton **🗓️ Charger la routine hebdo** insère d'un coup le plan d'actio
 Les tâches déjà présentes ne sont pas dupliquées : recharge-la chaque lundi, complète-la avec tes propres tâches, et coche au fil de la semaine.
 
 ### La pré-liste chargée au premier lancement
-Trois chantiers sont pré-chargés sous forme de tâches à cocher :
+Les thèmes sont tous pré-chargés sous forme de tâches à cocher (46 au total) :
 - **Portfolio** (8 tâches) : corriger l'URL du portfolio dans le Linktree, chiffrer les projets, nommer les clubs, CV en PDF...
 - **Instagram** (6 tâches) : carton de score dans l'heure, Reels, watermark, bilan stats mensuel...
-- **Étude marché** (23 tâches) : la mini-étude « quels équipements sportifs indoor manquent dans le nord de Rennes Métropole, et quels locaux vacants pourraient les accueillir » — décomposée de bout en bout : données open data Rennes Métropole / INSEE / Compendium fédéral, questionnaire via l'ASCR, annonces immobilières et visites des zones des Logettes / Bersandières, PLU et hauteur sous plafond, seuil économique, note de 2-3 pages + page visuelle Canva, envoi à la Direction des sports de Rennes Métropole, aux mairies, au CROS 35 et aux opérateurs (UrbanSoccer, Breizh Padel, Le Five), puis relances. Objectif : un document court, chiffré et daté qui ouvre des échanges — pas un business plan.
+- **Étude marché** (23 tâches) : la mini-étude « quels équipements sportifs indoor manquent dans le nord de Rennes Métropole, et quels locaux vacants pourraient les accueillir » — détail plus bas.
+- **Hebdo** (1) : relancer un contact réseau de la semaine passée.
+- **Événements** (2) : fenêtre de recrutement du Marathon Vert de Rennes 2026, candidatures spontanées aux prestataires du Tout Rennes Court.
+- **Clubs** (2) : identifier le responsable com du Stade Briochin, suivre 3 clubs « en course ».
+- **LinkedIn** (2) : activer les alertes Jobs, les 10 invitations du jour.
+- **ASCR** (2) : Highlights des stories match, couverture systématique de la D2 F.
+
+### Détail de l'étude marché (23 tâches)
+décomposée de bout en bout : données open data Rennes Métropole / INSEE / Compendium fédéral, questionnaire via l'ASCR, annonces immobilières et visites des zones des Logettes / Bersandières, PLU et hauteur sous plafond, seuil économique, note de 2-3 pages + page visuelle Canva, envoi à la Direction des sports de Rennes Métropole, aux mairies, au CROS 35 et aux opérateurs (UrbanSoccer, Breizh Padel, Le Five), puis relances. Objectif : un document court, chiffré et daté qui ouvre des échanges — pas un business plan.
 
 ---
 

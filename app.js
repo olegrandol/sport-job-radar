@@ -544,7 +544,7 @@
     renderTdBackup();
   }
   var tdMeta = loadTdMeta();
-  var TD_SEED = "radar-todo-seed-v2";
+  var TD_SEED = "radar-todo-seed-v3";
   var PRE_LISTE = [
     { cat: "Portfolio", text: "Corriger l'URL du portfolio dans le Linktree : sportgraphisme35.my.canva.site (le lien actuel, sportgrahisme35..., renvoie une erreur 404 — il manque un t)" },
     { cat: "Portfolio", text: "Linktree : réécrire la bio (Graphisme sportif — affiches, cartons de scores, couverture de matchs — Ille-et-Vilaine) et passer Portfolio en premier lien" },
@@ -582,7 +582,16 @@
     { cat: "Étude marché", text: "Étude marché : relire, dater et signer le document (Milo Legrand, Master 2 management du sport)" },
     { cat: "Étude marché", text: "Étude marché : envoyer le document + demande d'échange de 15 min à la Direction des sports de Rennes Métropole, aux mairies Montgermont/La Chapelle et au CROS 35" },
     { cat: "Étude marché", text: "Étude marché : envoyer aux opérateurs privés (UrbanSoccer Cap Malo, Breizh Padel, Le Five) avec la même demande de retour" },
-    { cat: "Étude marché", text: "Étude marché : relancer sous 2 semaines les personnes qui n'ont pas répondu" }
+    { cat: "Étude marché", text: "Étude marché : relancer sous 2 semaines les personnes qui n'ont pas répondu" },
+    { cat: "Hebdo", text: "Hebdo : relancer un contact réseau de la semaine passée (nom + date notés dans le suivi)" },
+    { cat: "Événements", text: "Événements : vérifier la fenêtre de recrutement du Marathon Vert de Rennes 2026 (page Bénévoles / Carrières du site) et postuler si c'est ouvert" },
+    { cat: "Événements", text: "Événements : repérer 2 agences ou prestataires du Tout Rennes Court et envoyer une candidature spontanée (modèle dans l'onglet Lettres)" },
+    { cat: "Clubs", text: "Clubs : identifier le responsable com du Stade Briochin sur LinkedIn et préparer le message de contact (modèle dans l'onglet Lettres)" },
+    { cat: "Clubs", text: "Clubs : vérifier le classement de 3 clubs marqués « en course » et noter ceux qui montent (fenêtre de candidature mars-juillet)" },
+    { cat: "LinkedIn", text: "LinkedIn : activer 2 alertes Jobs (« événementiel sport Rennes », « communication club sportif »)" },
+    { cat: "LinkedIn", text: "LinkedIn : envoyer les 10 invitations du jour avec message personnalisé (généré dans l'onglet Lettres, relire avant d'envoyer)" },
+    { cat: "ASCR", text: "ASCR : sauvegarder les stories du dernier match en Highlight « Journée » (archive professionnelle consultable)" },
+    { cat: "ASCR", text: "ASCR : couvrir l'équipe D2 F de façon systématique — le sport féminin est le secteur où les postes se créent" }
   ];
   var dejaSeede = false;
   try { dejaSeede = !!localStorage.getItem(TD_SEED); } catch (e) { dejaSeede = true; }

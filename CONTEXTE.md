@@ -43,8 +43,9 @@ B et D2 F parfois), graphismes/affiches (portfolio Canva, comptes @sportgraphism
 6. **✅ To Do** — tâches avec catégories (Hebdo, Événements, Clubs, LinkedIn, ASCR, Portfolio,
    Instagram, **Étude marché**, Autre), échéances, routine hebdo pré-chargée, export/import JSON
    (`radar-todo-v1`, meta `radar-todo-meta-v1`). Au premier lancement, une pré-liste se charge
-   une seule fois (marqueur `radar-todo-seed-v2`) : 8 tâches Portfolio, 6 Instagram,
-   23 « Étude marché » (mini-étude des besoins d'équipements sportifs indoor dans le nord de
+   une seule fois (marqueur `radar-todo-seed-v3`) : 8 tâches Portfolio, 6 Instagram,
+   23 « Étude marché », plus des exemples plausibles dans chaque thème restant (1 Hebdo,
+   2 Événements, 2 Clubs, 2 LinkedIn, 2 ASCR) — 46 tâches au total (mini-étude des besoins d'équipements sportifs indoor dans le nord de
    Rennes Métropole, zone des Logettes, à restituer en note 2-3 pages + page Canva).
 7. **⚽ ASCR** — son club (Association Sportive des Cheminots Rennais, stade Jean Coquelin,
    18 équipes) : fiche, classements Équipe A (D1, auto via script), B (D3), C (D4), Seniors F (D2 F),
@@ -102,7 +103,7 @@ B et D2 F parfois), graphismes/affiches (portfolio Canva, comptes @sportgraphism
 - **Cache-busting** — `styles.css?v=NN` et `app.js?v=NN` dans index.html ; **incrémenter NN à
   chaque modif d'UI** (actuellement v=24 ; data/clubs.js et data/linkedin.js ont aussi un ?v=).
 - **localStorage** — `radar-candidatures-v1`, `radar-candidatures-meta-v1`, `radar-todo-v1`,
-  `radar-todo-meta-v1`, `radar-todo-seed-v2` (marqueur de pré-chargement, une seule fois ;
+  `radar-todo-meta-v1`, `radar-todo-seed-v3` (marqueur de pré-chargement, une seule fois ;
   passer en v3 pour re-charger de nouvelles tâches — les anciennes sont dédupliquées par texte).
 - **Workflow hebdo** — `scripts/update-ascr-standings.mjs` (fetch Ouest-France D1 Groupe C, parse
   classement + buteurs, regex idempotente dans data/ascr.js, exit 1 sur erreur) ; le workflow
