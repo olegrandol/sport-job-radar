@@ -605,57 +605,120 @@
     return new Date(td.due + "T00:00:00") < t;
   }
 
+  var TD_FOLD_KEY = "radar-todo-fold-v1";
+  function loadFolds() {
+    try { return JSON.parse(localStorage.getItem(TD_FOLD_KEY)) || {}; } catch (e) { return {}; }
+  }
+  function saveFolds() {
+    try { localStorage.setItem(TD_FOLD_KEY, JSON.stringify(folds)); } catch (e) { /* stockage indisponible */ }
+  }
+  var folds = loadFolds();
+
+  var CAT_ORDER = ["Hebdo", "\u00c9v\u00e9nements", "Clubs", "LinkedIn", "ASCR", "Portfolio", "Instagram", "\u00c9tude march\u00e9", "Autre"];
+  var CAT_ICON = {
+    "Hebdo": "\ud83d\udd01",
+    "\u00c9v\u00e9nements": "\ud83d\udcc5",
+    "Clubs": "\ud83d\ude80",
+    "LinkedIn": "\ud83d\udd0d",
+    "ASCR": "\u26bd",
+    "Portfolio": "\ud83c\udfa8",
+    "Instagram": "\ud83d\udcf8",
+    "\u00c9tude march\u00e9": "\ud83d\udcca",
+    "Autre": "\ud83d\uddc2\ufe0f"
+  };
+
+  function makeTaskCard(td, container) {
+    var c = el("div", "card" + (td.done ? " todo-done" : ""));
+    var head = el("div", "todo-head");
+    var box = document.createElement("input");
+    box.type = "checkbox";
+    box.checked = !!td.done;
+    box.addEventListener("change", function () {
+      td.done = box.checked;
+      saveTodo();
+      touchTodo();
+      renderTodo();
+    });
+    head.appendChild(box);
+    head.appendChild(el("span", "todo-text", td.text));
+    c.appendChild(head);
+    var b = el("div", "badges");
+    b.appendChild(badge(td.cat, ""));
+    if (td.due) b.appendChild(badge((echeancePassee(td) ? "\u26a0\ufe0f " : "\ud83d\uddd3\ufe0f ") + td.due, echeancePassee(td) ? "hot" : ""));
+    c.appendChild(b);
+    var actions = el("div", "candid-actions");
+    var del = el("button", "secondary", "Supprimer");
+    del.addEventListener("click", function () {
+      todo.splice(todo.indexOf(td), 1);
+      saveTodo();
+      touchTodo();
+      renderTodo();
+    });
+    actions.appendChild(del);
+    c.appendChild(actions);
+    container.appendChild(c);
+  }
+
   function renderTodo() {
     var f = tdFilter.value;
     tdList.innerHTML = "";
-    var shown = 0;
-    var reste = 0;
     var vue = todo.filter(function (td) {
       if (f === "todo") return !td.done;
       if (f === "done") return td.done;
       if (f) return td.cat === f;
       return true;
     });
-    vue.sort(function (a, b) {
+    function cmp(a, b) {
       if (a.done !== b.done) return a.done ? 1 : -1;
       if (echeancePassee(a) !== echeancePassee(b)) return echeancePassee(a) ? -1 : 1;
       if (a.due && b.due && a.due !== b.due) return a.due < b.due ? -1 : 1;
       return 0;
-    });
-    vue.forEach(function (td, i) {
+    }
+    var groups = {};
+    var reste = 0;
+    vue.forEach(function (td) {
       if (!td.done) reste++;
-      shown++;
-      var c = el("div", "card" + (td.done ? " todo-done" : ""));
-      var head = el("div", "todo-head");
-      var box = document.createElement("input");
-      box.type = "checkbox";
-      box.checked = !!td.done;
-      box.addEventListener("change", function () {
-        td.done = box.checked;
-        saveTodo();
-        touchTodo();
-        renderTodo();
-      });
-      head.appendChild(box);
-      head.appendChild(el("span", "todo-text", td.text));
-      c.appendChild(head);
-      var b = el("div", "badges");
-      b.appendChild(badge(td.cat, ""));
-      if (td.due) b.appendChild(badge((echeancePassee(td) ? "⚠️ " : "🗓️ ") + td.due, echeancePassee(td) ? "hot" : ""));
-      c.appendChild(b);
-      var actions = el("div", "candid-actions");
-      var del = el("button", "secondary", "Supprimer");
-      del.addEventListener("click", function () {
-        todo.splice(todo.indexOf(td), 1);
-        saveTodo();
-        touchTodo();
-        renderTodo();
-      });
-      actions.appendChild(del);
-      c.appendChild(actions);
-      tdList.appendChild(c);
+      var cat = td.cat || "Autre";
+      if (!groups[cat]) groups[cat] = [];
+      groups[cat].push(td);
     });
-    tdCount.textContent = shown + " tâche(s) affichée(s) — " + reste + " à faire";
+    var keys = Object.keys(groups).sort(function (a, b) {
+      var ia = CAT_ORDER.indexOf(a), ib = CAT_ORDER.indexOf(b);
+      if (ia < 0) ia = 500;
+      if (ib < 0) ib = 500;
+      if (ia !== ib) return ia - ib;
+      return a.localeCompare(b);
+    });
+    keys.forEach(function (cat) {
+      var items = groups[cat].slice().sort(cmp);
+      var doneN = items.filter(function (t) { return t.done; }).length;
+      var allDone = doneN === items.length;
+      var folded = (folds[cat] !== undefined) ? folds[cat] : allDone;
+      var g = el("div", "chantier" + (folded ? " folded" : ""));
+      var head = el("div", "chantier-head");
+      var arrow = el("span", "chantier-arrow", "\u25b8");
+      var title = el("span", "chantier-title", (CAT_ICON[cat] || "\ud83d\uddc2\ufe0f") + " " + cat);
+      var count = el("span", "chantier-count", doneN + "/" + items.length + (allDone ? " \u2713 termin\u00e9" : " \u00e0 faire : " + (items.length - doneN)));
+      var bar = el("div", "chantier-bar");
+      var fill = el("div");
+      fill.style.width = Math.round((doneN / items.length) * 100) + "%";
+      bar.appendChild(fill);
+      head.appendChild(arrow);
+      head.appendChild(title);
+      head.appendChild(bar);
+      head.appendChild(count);
+      head.addEventListener("click", function () {
+        folds[cat] = !(folds[cat] !== undefined ? folds[cat] : allDone);
+        saveFolds();
+        renderTodo();
+      });
+      g.appendChild(head);
+      var body = el("div", "chantier-body");
+      items.forEach(function (td) { makeTaskCard(td, body); });
+      g.appendChild(body);
+      tdList.appendChild(g);
+    });
+    tdCount.textContent = vue.length + " t\u00e2che(s) affich\u00e9e(s) \u2014 " + reste + " \u00e0 faire";
   }
 
   document.getElementById("td-add").addEventListener("click", function () {
