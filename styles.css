@@ -292,3 +292,6 @@ header p { color: var(--muted); font-size: 0.95rem; margin-bottom: 20px; }
 .chantier-body { padding: 8px 0 0 18px; display: flex; flex-direction: column; gap: 8px; }
 .chantier.folded .chantier-body { display: none; }
 #panel-todo #td-list .card { margin: 0; }
+.chantier.empty .chantier-head { opacity: 0.5; }
+.chantier.empty .chantier-bar > div { background: var(--border); }
+.chantier-vide { color: var(--muted); font-size: 0.9rem; margin: 2px 0; font-style: italic; }

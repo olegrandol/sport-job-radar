@@ -682,23 +682,31 @@
       if (!groups[cat]) groups[cat] = [];
       groups[cat].push(td);
     });
-    var keys = Object.keys(groups).sort(function (a, b) {
-      var ia = CAT_ORDER.indexOf(a), ib = CAT_ORDER.indexOf(b);
-      if (ia < 0) ia = 500;
-      if (ib < 0) ib = 500;
-      if (ia !== ib) return ia - ib;
-      return a.localeCompare(b);
-    });
+    var keys;
+    if (!f) {
+      // vue « Tout » : les 9 thèmes sont toujours visibles, même vides
+      keys = CAT_ORDER.slice();
+      Object.keys(groups).forEach(function (k) { if (keys.indexOf(k) < 0) keys.push(k); });
+    } else {
+      keys = Object.keys(groups).sort(function (a, b) {
+        var ia = CAT_ORDER.indexOf(a), ib = CAT_ORDER.indexOf(b);
+        if (ia < 0) ia = 500;
+        if (ib < 0) ib = 500;
+        if (ia !== ib) return ia - ib;
+        return a.localeCompare(b);
+      });
+    }
     keys.forEach(function (cat) {
-      var items = groups[cat].slice().sort(cmp);
+      var items = (groups[cat] || []).slice().sort(cmp);
+      var vide = items.length === 0;
       var doneN = items.filter(function (t) { return t.done; }).length;
-      var allDone = doneN === items.length;
+      var allDone = !vide && doneN === items.length;
       var folded = (folds[cat] !== undefined) ? folds[cat] : allDone;
-      var g = el("div", "chantier" + (folded ? " folded" : ""));
+      var g = el("div", "chantier" + (folded ? " folded" : "") + (vide ? " empty" : ""));
       var head = el("div", "chantier-head");
       var arrow = el("span", "chantier-arrow", "\u25b8");
       var title = el("span", "chantier-title", (CAT_ICON[cat] || "\ud83d\uddc2\ufe0f") + " " + cat);
-      var count = el("span", "chantier-count", doneN + "/" + items.length + (allDone ? " \u2713 termin\u00e9" : " \u00e0 faire : " + (items.length - doneN)));
+      var count = el("span", "chantier-count", vide ? "aucune t\u00e2che" : doneN + "/" + items.length + (allDone ? " \u2713 termin\u00e9" : " \u00e0 faire : " + (items.length - doneN)));
       var bar = el("div", "chantier-bar");
       var fill = el("div");
       fill.style.width = Math.round((doneN / items.length) * 100) + "%";
@@ -714,7 +722,11 @@
       });
       g.appendChild(head);
       var body = el("div", "chantier-body");
-      items.forEach(function (td) { makeTaskCard(td, body); });
+      if (vide) {
+        body.appendChild(el("p", "chantier-vide", "Aucune t\u00e2che dans ce th\u00e8me \u2014 ajoutes-en une ci-dessus (cat\u00e9gorie : " + cat + ") ou charge la routine hebdo."));
+      } else {
+        items.forEach(function (td) { makeTaskCard(td, body); });
+      }
       g.appendChild(body);
       tdList.appendChild(g);
     });
