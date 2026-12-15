@@ -13,7 +13,7 @@ window.ASCR = {
   },
   classements: {
     saison: "2026-2027",
-    maj: "2026-12-07",
+    maj: "2026-12-15",
     sourceD1: "https://live.newsouest.fr/sports/foot-district-35-bis/35-division-1-groupe-c-",
     lienEquipes: "https://epreuves.fff.fr/competition/club/500029-a-s-cheminots-rennais/equipes.html",
     equipes: [
@@ -21,7 +21,7 @@ window.ASCR = {
         equipe: "Équipe A",
         championnat: "District 1 — Groupe C",
         rang: "2e",
-        resume: "19 pts en 9 j. (6V-1N-2D, 21 bp / 11 bc). Leader : AS VITRÉ (C) (23 pts), écart : 4 pts. Meilleur buteur du club : Mewen PEROUX (5 buts, 3e du groupe) ; 4 joueur(s) du club dans le top 10.",
+        resume: "22 pts en 10 j. (7V-1N-2D, 27 bp / 12 bc). Leader : AS VITRÉ (C) (26 pts), écart : 4 pts. Meilleur buteur du club : Marius LE VAILLANT (5 buts, 3e du groupe) ; 5 joueur(s) du club dans le top 10.",
         lien: "https://live.newsouest.fr/sports/foot-district-35-bis/35-division-1-groupe-c-"
       },
       {
