@@ -13,7 +13,7 @@ window.ASCR = {
   },
   classements: {
     saison: "2026-2027",
-    maj: "2026-12-15",
+    maj: "2026-12-21",
     sourceD1: "https://live.newsouest.fr/sports/foot-district-35-bis/35-division-1-groupe-c-",
     lienEquipes: "https://epreuves.fff.fr/competition/club/500029-a-s-cheminots-rennais/equipes.html",
     equipes: [
